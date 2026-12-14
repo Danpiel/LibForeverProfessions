@@ -52,7 +52,8 @@ externals:
 Or copy the `LibForeverProfessions` folder from a
 [release](https://github.com/Danpiel/LibForeverProfessions/releases) zip. The zip also works as an
 addon of its own (`Interface\AddOns\LibForeverProfessions`). When several addons carry copies, the
-newest one loaded wins: its data is the one everybody sees.
+newest one loaded wins: its data is the one everybody sees. Every release
+is on [CurseForge](https://www.curseforge.com/wow/addons/libforeverprofessions) too.
 
 ```lua
 local LFP = LibStub("LibForeverProfessions-1.0")
