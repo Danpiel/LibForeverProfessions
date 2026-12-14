@@ -18,6 +18,12 @@ three times a day by CI as the game and its players' data change.
 - **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day
   (13:07, 21:07 and 5:07 UTC) and releases a new version when anything changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a second one that day).
+- **Checked against the game:** before a release, every profession, recipe, reagent, item made,
+  recipe item and name in the data is checked against WoW Forever's own data: the client build's
+  tables and the server's hotfixes
+  ([verify_export.py](https://github.com/Danpiel/dLootTable/blob/main/tools/verify_export.py)). A
+  difference the last release didn't have stops the release, and the release notes say the check
+  passed.
 
 The data is also in [dataset/forever-professions.json](dataset/forever-professions.json), for programs
 other than addons: with the recipes' names in every language and the items' English names and
@@ -145,6 +151,15 @@ lua5.1 tests/run.lua enUS
 It stops without writing anything when a profession or more than a tenth of the recipes went missing
 since the last data (sources that failed take recipes away far more often than the game does);
 `--allow-loss` (the workflow's `allow_loss` input) writes it all the same, when the loss is meant.
+
+The workflow then checks the data against WoW Forever's own tables, as you can by hand:
+
+```
+python3 ../dLootTable/tools/verify_export.py professions dataset/forever-professions.json --cache ../dLootTable/cache
+```
+
+A difference the last release didn't have stops the release; the workflow's `allow_differences`
+input releases it all the same.
 
 Changes to what the data says (which recipes count, where they come from) go into dLootTable's
 `tools/build_data.py`, which builds this library's data and dLootTable's own.
