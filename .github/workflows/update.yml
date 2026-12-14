@@ -1,9 +1,10 @@
-# Every day, after EG Link puts out its day's data (about 11:30 UTC): builds LibForeverProfessions' data
-# afresh with dLootTable's build (github.com/Danpiel/dLootTable, its tools/) from the newest WoW Forever
-# client build wago.tools has, the newest hotfix cache raidbots has verified for it, EG Link and
-# AllTheThings, without QuestieDB's traces (no licence) and without the private-server emulators'
-# data. When the data changed, it commits it as the next version (tools/bump.sh: the date), tags it
-# and starts the release on that tag (release.yml).
+# Three times a day (13:07, 21:07 and 5:07 UTC: the first after EG Link puts out its day's data,
+# about 11:30 UTC, the others take a new client build, hotfixes or AllTheThings' changes sooner):
+# builds LibForeverProfessions' data afresh with dLootTable's build (github.com/Danpiel/dLootTable,
+# its tools/) from the newest WoW Forever client build wago.tools has, the newest hotfix cache
+# raidbots has verified for it, EG Link and AllTheThings, without QuestieDB's traces (no licence)
+# and without the private-server emulators' data. When the data changed, it commits it as the
+# next version (tools/bump.sh: the date), tags it and starts the release on that tag (release.yml).
 #
 # A build that lost a profession or many recipes (tools/make_data.py) commits nothing and fails the
 # run, so that it gets looked at: sources that failed take recipes away far more often than the game
@@ -16,7 +17,7 @@ name: Update data
 
 on:
   schedule:
-    - cron: "7 13 * * *"
+    - cron: "7 5,13,21 * * *"
   workflow_dispatch:
     inputs:
       dloottable_ref:

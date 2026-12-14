@@ -2,7 +2,7 @@
 # packager and publishes a GitHub release with the zip. The release notes are the "## <version>"
 # section of CHANGELOG.md.
 #
-# It also runs by workflow_dispatch on a tag: the daily update workflow starts it that way (a tag
+# It also runs by workflow_dispatch on a tag: the update workflow starts it that way (a tag
 # pushed with a workflow's own token starts no workflow), and so can you, for a tag whose release
 # failed: gh workflow run release.yml --ref v2026.12.14
 #

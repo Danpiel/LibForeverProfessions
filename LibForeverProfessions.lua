@@ -11,7 +11,7 @@ https://github.com/Danpiel/LibForeverProfessions - MIT licence; where the data c
 		end
 	end
 
-The data files (Data/*.lua) are rebuilt every day by the repository's CI from the game's own tables,
+The data files (Data/*.lua) are rebuilt three times a day by the repository's CI from the game's own tables,
 EG Link (trainers, vendors and drops players saw) and AllTheThings; a release is made when they
 change. README.md documents every function and the records they return. The records are the
 library's own tables: read them, don't change them.

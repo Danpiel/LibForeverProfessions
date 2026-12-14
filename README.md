@@ -3,7 +3,7 @@
 A library for World of Warcraft: Forever addons: the game's professions and every recipe they have,
 what each needs and makes, the skill to learn it and at which it turns yellow, green and grey, and
 where it's learnt (a trainer and the price, or the recipe item and the vendors, quests and creatures
-it comes from). Free to use in any addon (MIT), updated every day by CI as the game and its players'
+it comes from). Free to use in any addon (MIT), updated three times a day by CI as the game and its players'
 data change.
 
 - **What's in it:** the nine professions with recipes (Alchemy, Blacksmithing, Enchanting,
@@ -15,7 +15,7 @@ data change.
   (what players saw trainers teach and vendors sell, and what dropped) and AllTheThings (vendors and
   quests). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead, other
   sites or QuestieDB: see [NOTICE.md](NOTICE.md).
-- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data every day at 13:07 UTC
+- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day (13:07, 21:07 and 5:07 UTC)
   and releases a new version when anything changed. Versions are dates (`2026.12.14`, `2026.12.14.2`
   for a second one that day).
 
