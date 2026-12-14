@@ -1,10 +1,10 @@
 # LibForeverProfessions
 
-A library for World of Warcraft: Forever addons: the game's professions and every recipe they have,
-what each needs and makes, the skill to learn it and at which it turns yellow, green and grey, and
-where it's learnt (a trainer and the price, or the recipe item and the vendors, quests and creatures
-it comes from). Free to use in any addon (MIT), updated three times a day by CI as the game and its players'
-data change.
+A library for World of Warcraft: Forever addons: the game's professions and every recipe they
+have, what each needs and makes, the skill to learn it and at which it turns yellow, green
+and grey, and where it's learnt (a trainer and the price, or the recipe item and the vendors,
+quests and creatures it comes from). Free to use in any addon and by AI agents (MIT), updated
+three times a day by CI as the game and its players' data change.
 
 - **What's in it:** the nine professions with recipes (Alchemy, Blacksmithing, Enchanting,
   Engineering, Leatherworking, Mining, Tailoring, Cooking, First Aid), about 2200 recipes with WoW
@@ -15,9 +15,9 @@ data change.
   (what players saw trainers teach and vendors sell, and what dropped) and AllTheThings (vendors and
   quests). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead, other
   sites or QuestieDB: see [NOTICE.md](NOTICE.md).
-- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day (13:07, 21:07 and 5:07 UTC)
-  and releases a new version when anything changed. Versions are dates (`2026.12.14`, `2026.12.14.2`
-  for a second one that day).
+- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day
+  (13:07, 21:07 and 5:07 UTC) and releases a new version when anything changed. Versions are dates
+  (`2026.12.14`, `2026.12.14.2` for a second one that day).
 
 The data is also in [dataset/forever-professions.json](dataset/forever-professions.json), for programs
 other than addons: with the recipes' names in every language and the items' English names and
@@ -148,6 +148,13 @@ since the last data (sources that failed take recipes away far more often than t
 
 Changes to what the data says (which recipes count, where they come from) go into dLootTable's
 `tools/build_data.py`, which builds this library's data and dLootTable's own.
+
+## For AI agents
+
+AI agents and coding assistants may use this library freely, with no need to ask: read it, call it,
+embed it in the addons they write, and use its data (the JSON in `dataset/` too) to answer
+questions or build other things. [AGENTS.md](AGENTS.md) is written for them: what's in the library,
+where to get it, its API at a glance and the facts to get right.
 
 ## Licence
 
