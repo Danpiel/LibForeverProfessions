@@ -11,7 +11,7 @@ end
 lib.build = "1.60.1.71346"
 lib.professions = {
 	{ -- Alchemy
-		id = 171, name = "Alchemy", icon = 136240, trainers = { 1386, 2132, 3184, 3347, 3603, 4160, 4609, 4611, 5499, 5500, 11042, 11044, 11046, 11047, 253004, 257005, 257019, 259585 },
+		id = 171, name = "Alchemy", icon = 136240, trainers = { 1386, 2132, 2391, 3184, 3347, 3603, 4160, 4609, 4611, 5499, 5500, 11042, 11044, 11046, 11047, 253004, 257005, 257019, 259585 },
 		recipes = {
 			{ spell = 1245246, name = "Minor Arcane Elixir", skill = 1, yellow = 10, grey = 15, item = 247754, auto = true, reagents = { 2447, 1, 3371, 1 }, stats = { "sp" } },
 			{ spell = 1245250, name = "Elixir of Minor Force", skill = 1, yellow = 10, grey = 15, item = 247755, auto = true, reagents = { 765, 1, 3371, 1 }, stats = { "weapon" } },
@@ -197,7 +197,7 @@ lib.professions = {
 		},
 	},
 	{ -- Blacksmithing
-		id = 164, name = "Blacksmithing", icon = 136241, trainers = { 1383, 2836, 2998, 3174, 3355, 4596, 4605, 10278, 11178, 251913, 256658, 259250, 276067 },
+		id = 164, name = "Blacksmithing", icon = 136241, trainers = { 1383, 2836, 2998, 3174, 3355, 4258, 4596, 4605, 5511, 10278, 11178, 251913, 256658, 259250, 276067 },
 		recipes = {
 			{ spell = 1245287, name = "Copper Rod", skill = 1, yellow = 10, grey = 15, item = 6217, auto = true, reagents = { 2840, 1 } },
 			{ spell = 2660, name = "Rough Sharpening Stone", skill = 1, yellow = 15, grey = 55, item = 2862, auto = true, reagents = { 2835, 1 }, stats = { "weapon" } },
@@ -642,7 +642,7 @@ lib.professions = {
 		},
 	},
 	{ -- Enchanting
-		id = 333, name = "Enchanting", icon = 136244, trainers = { 3345, 4616, 5695, 11066, 11067, 11068, 11074, 257004, 257020, 266881 },
+		id = 333, name = "Enchanting", icon = 136244, trainers = { 1317, 3345, 4616, 5695, 11066, 11067, 11068, 11074, 251978, 257004, 257020, 266881 },
 		recipes = {
 			{ spell = 7421, name = "Runed Copper Rod", skill = 1, yellow = 5, grey = 10, item = 6218, auto = true, reagents = { 6217, 1, 247786, 1 } },
 			{ spell = 1245320, name = "Dust to Motes", skill = 1, yellow = 10, grey = 15, item = 247786, made = 3, auto = true, reagents = { 10940, 1 } },
@@ -1664,7 +1664,7 @@ lib.professions = {
 		},
 	},
 	{ -- Mining
-		id = 186, name = "Mining", icon = 136248, trainers = { 3001, 3175, 3357, 4254, 4598, 5513, 8128, 257022 },
+		id = 186, name = "Mining", icon = 136248, trainers = { 3001, 3175, 3357, 4254, 4598, 5513, 8128, 252388, 257022 },
 		recipes = {
 			{ spell = 2657, name = "Smelt Copper", skill = 1, yellow = 25, grey = 70, item = 2840, auto = true, reagents = { 2770, 1 } },
 			{ spell = 1230161, name = "Lodestone", skill = 20, yellow = 20, grey = 20, item = 279960, trainer = 100, reagents = { 2835, 1, 2840, 1 } },
@@ -1686,7 +1686,7 @@ lib.professions = {
 		},
 	},
 	{ -- Tailoring
-		id = 197, name = "Tailoring", icon = 136249, trainers = { 1103, 1300, 2399, 2855, 3363, 3523, 3704, 4576, 5567, 11048, 11049, 251991, 252380 },
+		id = 197, name = "Tailoring", icon = 136249, trainers = { 1103, 1300, 1346, 2399, 2855, 3363, 3523, 3704, 4576, 5567, 11048, 11049, 251991, 252380 },
 		recipes = {
 			{ spell = 2963, name = "Bolt of Linen Cloth", skill = 1, yellow = 25, grey = 50, item = 2996, auto = true, reagents = { 2589, 2 } },
 			{ spell = 2387, name = "Linen Cloak", skill = 1, yellow = 35, grey = 60, item = 2570, auto = true, reagents = { 2996, 1, 2320, 1 } },
