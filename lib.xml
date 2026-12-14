@@ -1,0 +1,8 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+	<!-- LibForeverProfessions-1.0: include this file from an addon that embeds it (LibStub first). -->
+	<Script file="LibForeverProfessions.lua"/>
+	<Script file="Data\Professions.lua"/>
+	<Script file="Data\Sources.lua"/>
+	<Script file="Data\Names.lua"/>
+	<Script file="Loaded.lua"/>
+</Ui>

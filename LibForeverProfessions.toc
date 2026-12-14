@@ -1,0 +1,21 @@
+## Interface: 16001
+## Title: LibForeverProfessions
+## Notes: WoW Forever's professions and recipes: reagents, skill colors and where each is learnt, for other addons
+## Notes-deDE: Die Berufe und Rezepte von WoW Forever: Reagenzien, Fertigkeitsfarben und wo man sie lernt, für andere Addons
+## Notes-esES: Las profesiones y recetas de WoW Forever: componentes, colores de habilidad y dónde se aprenden, para otros addons
+## Notes-esMX: Las profesiones y recetas de WoW Forever: componentes, colores de habilidad y dónde se aprenden, para otros addons
+## Notes-frFR: Les métiers et recettes de WoW Forever : composants, couleurs de compétence et où les apprendre, pour d'autres addons
+## Notes-itIT: Le professioni e le ricette di WoW Forever: reagenti, colori dell'abilità e dove si imparano, per altri addon
+## Notes-koKR: WoW Forever의 전문 기술과 제조법: 재료, 숙련도 색상, 배우는 곳을 다른 애드온에 제공합니다
+## Notes-ptBR: As profissões e receitas de WoW Forever: reagentes, cores de perícia e onde aprendê-las, para outros addons
+## Notes-ruRU: Профессии и рецепты WoW Forever: реагенты, цвета навыка и где учить, для других аддонов
+## Notes-zhCN: 为其他插件提供 WoW Forever 的专业技能与配方：材料、技能颜色和学习地点
+## Notes-zhTW: 為其他插件提供 WoW Forever 的專業技能與配方：材料、技能顏色和學習地點
+## Author: Danpiel
+## Version: 2026.12.14
+## X-License: MIT
+## X-Category: Library
+## X-Website: https://github.com/Danpiel/LibForeverProfessions
+
+LibStub\LibStub.lua
+lib.xml
