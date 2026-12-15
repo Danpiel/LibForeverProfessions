@@ -9,8 +9,10 @@ three times a day by CI as the game and its players' data change.
 - **What's in it:** the nine professions with recipes (Alchemy, Blacksmithing, Enchanting,
   Engineering, Leatherworking, Mining, Tailoring, Cooking, First Aid), about 2200 recipes with WoW
   Forever's own, their reagents, trainers' prices, the items that teach them and where about 1000 of
-  those come from; the reagents' vendor prices; the professions' names in all eleven of the game's
-  languages (the recipes' come from the game itself).
+  those come from; the reagents' vendor prices; for every enchantment, from an enchanting recipe or
+  an item (armor kits, scopes, shield spikes, arcanums...), the enchant ID item links carry and what
+  it gives, with amounts; the professions' names in all eleven of the game's languages (the
+  recipes' come from the game itself).
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
   (what players saw trainers teach and vendors sell, and what dropped) and AllTheThings (vendors and
   quests). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead, other
@@ -19,15 +21,15 @@ three times a day by CI as the game and its players' data change.
   (13:07, 21:07 and 5:07 UTC) and releases a new version when anything changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a second one that day).
 - **Checked against the game:** before a release, every profession, recipe, reagent, item made,
-  recipe item and name in the data is checked against WoW Forever's own data: the client build's
-  tables and the server's hotfixes
+  recipe item, enchantment and name in the data is checked against WoW Forever's own data: the
+  client build's tables and the server's hotfixes
   ([verify_export.py](https://github.com/Danpiel/dLootTable/blob/main/tools/verify_export.py)). A
   difference the last release didn't have stops the release, and the release notes say the check
   passed.
 
 The data is also in [dataset/forever-professions.json](dataset/forever-professions.json), for programs
 other than addons: with the recipes' names in every language and the items' English names and
-qualities.
+qualities. Its `enchant_items` are `LFP.enchantItems`, by item ID.
 
 ## Using it
 
@@ -98,6 +100,7 @@ end
 | `LFP:GetVendorPrice(itemID)` | what vendors ask for a reagent, in copper, or nil |
 | `LFP:GetNPC(npcID)` | name, uiMap, x, y: a creature the data names (a trainer, vendor, one that drops a recipe) |
 | `LFP:GetQuest(questID)` | a quest that rewards a recipe item: `{ title, level, side, giver }` |
+| `LFP:GetItemEnchant(itemID)` | an item that puts an enchantment on (an armor kit, a scope, a shield spike, an arcanum...): its record (below), or nil |
 | `LFP:GetSetName(setID)` | the English name of a crafted piece's item set |
 | `LFP.version`, `LFP.build` | the library's version, the client build its data was made from |
 
@@ -119,7 +122,36 @@ nobody saw it), `auto` (learnt with the profession itself), `reagents` (`{ item,
 `"sta"`, `"int"`, `"spi"`, `"sp"`, `"heal"`, `"ap"`, `"hit"`, `"crit"`, `"hp"`, `"mp"`, `"armor"`,
 `"res_fire"`..., `"weapon"`, `"water"`, `"cure"`, `"skill"`, `"speed"`...), `statsMain` (how many of
 them, first, it's made for, when not all), `set` (the item set a piece belongs to), `bagSlots` (a
-bag's slots).
+bag's slots); an enchantment's `enchant`, `effects` and `amounts` (below).
+
+**Enchantment** (on a recipe with a `slot`, and on an item's record): `enchant` (its
+SpellItemEnchantment ID: what an item link carries once it's on, `item:<id>:<enchant>:...`),
+`effects` (the game's own row for it: `{ { kind, arg, points }, ... }`, kind 1 a proc (arg: the spell
+it casts), 2 weapon damage, 3 a spell while worn (arg: the spell; most of WoW Forever's enchantments
+are this, their amounts in the spell), 4 a resistance (arg: 0 armor, 1 holy .. 6 arcane), 5 a stat
+(arg: the game's ItemStat), 7 a use spell), `amounts` (what it gives, `{ key = amount }`: the effects
+and the auras of the spell it casts while worn, added up; a proc, a use spell, an immunity are no
+amount and are left out, so a proc alone has no `amounts`). The keys:
+
+- `str`, `agi`, `sta`, `int`, `spi`; `health`, `mana` (more of the most);
+- `armor`; `res_holy`, `res_fire`, `res_nature`, `res_frost`, `res_shadow`, `res_arcane`;
+- `ap`, `rap` (melee and ranged attack power; "attack power" gives both); `sp` (spell damage, every
+  school), `sp_fire`... (one school's); `heal` (healing: a "spell power" enchantment gives `sp` and
+  `heal`, a healing one more `heal` than `sp`); `mp5` (mana every 5 seconds);
+- `hit`, `crit` (percent, melee and ranged); `spell_hit`, `spell_crit` (percent, spells); `haste`,
+  `ranged_haste`, `spell_haste` (percent faster attacks, shots, casts);
+- `defense` (defense skill); `dodge`, `parry`, `block` (percent); `block_value`;
+- `weapon` (damage on the weapon's hits); `slay_beast`, `slay_elemental`... (damage to that kind of
+  creature); `thorns` (damage to each attacker that hits);
+- `speed`, `mount_speed` (percent faster on foot, mounted); `threat` (percent, less when below 0);
+  `stealth`; `skill_<skill line>` (`skill_182` Herbalism, `skill_186` Mining, `skill_356` Fishing,
+  `skill_393` Skinning).
+
+**Enchantment item** (`LFP:GetItemEnchant(itemID)`, all of them in `LFP.enchantItems[itemID]`): the
+items a profession makes (`LFP:GetRecipesForItem`) or players can get (a vendor, a quest, a drop)
+that put an enchantment on when used: `spell` (the item's use spell), `enchant`, `slots` (`{
+"INVTYPE_CHEST", "INVTYPE_LEGS", ... }`: every slot it goes on, as `slot` names them), `level` (to
+use it), `effects`, `amounts`.
 
 **Sources** (`LFP:GetRecipeSources`), the likeliest first:
 - `{ kind = "trainer", cost, trainers }`: a trainer of its profession; `cost` in copper (nil where not
@@ -163,7 +195,9 @@ A difference the last release didn't have stops the release; the workflow's `all
 input releases it all the same.
 
 Changes to what the data says (which recipes count, where they come from) go into dLootTable's
-`tools/build_data.py`, which builds this library's data and dLootTable's own.
+`tools/build_data.py`, which builds this library's data and dLootTable's own. A change to the library
+itself is noted by hand under `## Unreleased` at the top of [CHANGELOG.md](CHANGELOG.md); the next
+release ([tools/bump.sh](tools/bump.sh)) takes it into its own section, before what changed in the data.
 
 ## For AI agents
 

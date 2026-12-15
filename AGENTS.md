@@ -19,15 +19,16 @@ own.
 - WoW Forever's nine professions with recipes and about 2200 recipes, WoW Forever's own among them:
   reagents, what each makes, the skill to learn it and at which it turns yellow, green and grey,
   trainers and their prices, the items that teach recipes and where about 1000 of those come from
-  (vendors, quests, drops with chances), the reagents' vendor prices. Names in all eleven game
-  languages.
+  (vendors, quests, drops with chances), the reagents' vendor prices. Every enchantment, from an
+  enchanting recipe or an item (armor kits, scopes, shield spikes, arcanums...): its enchant ID, as
+  item links carry it, and what it gives, with amounts. Names in all eleven game languages.
 - Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link and
   AllTheThings; a new version comes out only when the data changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a later one that day): `LFP.version`; `LFP.build` is the client
   build the data was made from. When several addons carry copies, the newest loaded wins.
 - Each release is checked first against WoW Forever's own data (the client build's tables and the
-  server's hotfixes): every profession, recipe, reagent, item made, recipe item and name. A new
-  difference stops the release.
+  server's hotfixes): every profession, recipe, reagent, item made, recipe item, enchantment and
+  name. A new difference stops the release.
 
 ## Where to get it
 
@@ -46,10 +47,11 @@ own.
   https://raw.githubusercontent.com/Danpiel/LibForeverProfessions/main/dataset/forever-professions.json
   `{ build, professions: [ { id, name, names, icon, trainers, recipes: [ { spell, name, names, skill,
   yellow, grey, item, made, slot, recipe_item, trainer, auto, reagents, stats, stats_main, set,
-  bag_slots } ] } ], recipe_items: { item: [ ["v", npc] | ["q", quest] | ["d", npc, chance] | ["o",
-  object, chance] | ["w", count] ] }, vendor_prices: { item: copper }, items: { id: { name, quality }
-  }, npcs, objects: { id: { name, place } }, quests, sets }`. `names` are by locale where they differ
-  from English. The other fields mean what the Lua records' do ([README.md](README.md),
+  bag_slots, enchant, effects, amounts } ] } ], recipe_items: { item: [ ["v", npc] | ["q", quest] |
+  ["d", npc, chance] | ["o", object, chance] | ["w", count] ] }, enchant_items: { item: { spell,
+  enchant, slots, level, effects, amounts } }, vendor_prices: { item: copper }, items: { id: { name,
+  quality } }, npcs, objects: { id: { name, place } }, quests, sets }`. `names` are by locale where
+  they differ from English. The other fields mean what the Lua records' do ([README.md](README.md),
   "Functions").
 
 ## The API at a glance
@@ -63,6 +65,8 @@ own.
 - Skill: `GetSkillColors(recipe)`, `GetRecipeColor(recipe, skill)`.
 - Where a recipe is learnt: `GetRecipeSources(recipe)`; `GetNPC(npcID)`, `GetQuest(questID)`.
 - Prices and sets: `GetVendorPrice(itemID)`, `GetSetName(setID)`.
+- Enchantments: a recipe's `enchant`, `effects`, `amounts`; `GetItemEnchant(itemID)` for the items
+  that put one on.
 
 ## Facts to get right
 
@@ -74,6 +78,9 @@ own.
 - `chance` is the percent of loot windows that had the item, as players saw it in WoW Forever (EG
   Link); nil (0 in the raw lists) where not known. `place` is `{ uiMap, x, y }` (x, y 0..1), nil in
   an instance or where not known.
+- `enchant` is the SpellItemEnchantment ID: an item link's second field once the enchantment is on
+  (`item:<id>:<enchant>:...`). `amounts` are what it gives (`{ str = 9 }`, `{ sp = 30, heal = 30 }`;
+  hit, crit and haste in percent); a proc gives none: its spell is in `effects`.
 - The records are the library's own tables: read them, don't change them. Fields with nothing to
   say are left out.
 
@@ -84,6 +91,8 @@ own.
   (`tools/build_data.py --export-professions`): don't edit them by hand. Changes to what the data says
   go into dLootTable's `read_professions` and `export_professions`.
 - Tests: `lua5.1 tests/run.lua enUS`, also `ruRU` and `deDE`. Any Lua error fails them.
+- A change to the library itself gets a line under `## Unreleased` at the top of `CHANGELOG.md`;
+  the next release (`tools/bump.sh`) takes it into its section. The data's changes CI writes itself.
 - The data comes only from the sources [NOTICE.md](NOTICE.md) lists.
 - Files use LF line endings, no BOM.
 - Releases come only from CI: `.github/workflows/update.yml` commits new data as the next date
