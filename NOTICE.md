@@ -8,13 +8,14 @@ this repository's `tools/make_data.py`. Each value in it comes from at least one
 
 - **World of Warcraft: Forever's client tables** (SkillLine, SkillLineAbility, Spell, SpellName,
   SpellEffect, SpellReagents, SpellEquippedItems, ItemEffect, ItemSparse, ItemSet and others), read
-  through wago.tools (https://wago.tools), and **the game server's hotfixes** to its items, read from
-  the hotfix caches raidbots verifies and keeps (https://www.raidbots.com/api/dbcache/verified): the
-  professions and their recipes, what each needs and makes, the skill to learn it and at which it
-  turns yellow and grey, the items that teach recipes, the names in every language. The names and the
-  game's data are Blizzard Entertainment's. A recipe item Forever's client has no row of (Season of
-  Discovery's schematics, among others) gives the skill its recipe is learnt at from **Classic Era's
-  client tables** (ItemSparse), read the same way.
+  through wago.tools (https://wago.tools), and **the game server's hotfixes** to its items and to the
+  recipes' reagents, read from the hotfix caches raidbots verifies and keeps
+  (https://www.raidbots.com/api/dbcache/verified): the professions and their recipes, what each needs
+  and makes, the skill to learn it and at which it turns yellow and grey, the items that teach
+  recipes, the names in every language. The names and the game's data are Blizzard Entertainment's. A
+  recipe item Forever's client has no row of (Season of Discovery's schematics, among others) gives
+  the skill its recipe is learnt at from **Classic Era's client tables** (ItemSparse), read the same
+  way.
 - **EG Link** output for WoW Forever (https://github.com/JIVESCORP/eg-link-output-wowf): which recipes
   trainers teach, at what skill and for how much, who the trainers are; what vendors sell and ask;
   what players saw the recipe items drop from and how often (the chances); the creatures' and
