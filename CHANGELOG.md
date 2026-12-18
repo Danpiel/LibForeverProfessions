@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026.12.18
 
 - Enchantments with their IDs and amounts: every enchanting recipe now has `enchant`, the ID an
   item link carries once the enchantment is on, its `effects` as the game's SpellItemEnchantment row
@@ -8,6 +8,8 @@
   `LFP:GetItemEnchant(itemID)` (the dataset's `enchant_items`) has the same for the 49 items that put
   an enchantment on: armor kits, scopes, shield spikes, the weapon chain and counterweight, arcanums,
   the Argent Dawn's mantles, with the slots each goes on. The release check covers them too.
+- Client build 1.60.1.71542 (was 1.60.1.71427).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 232 enchantments, 12312 item references, 33 item sets, 4167 items, 9 professions, 2234 recipes; everything matches.
 
 ## 2026.12.17
 
