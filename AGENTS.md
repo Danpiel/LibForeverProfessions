@@ -22,7 +22,8 @@ own.
   (vendors, quests, drops with chances), the reagents' vendor prices. Every enchantment, from an
   enchanting recipe or an item (armor kits, scopes, shield spikes, arcanums...): its enchant ID, as
   item links carry it, and what it gives, with amounts. Names in all eleven game languages.
-- Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link and
+- Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
+  Chain Reaction's players' own observations (cr.danpiel.net's game data export) and
   AllTheThings; a new version comes out only when the data changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a later one that day): `LFP.version`; `LFP.build` is the client
   build the data was made from. When several addons carry copies, the newest loaded wins.

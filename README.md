@@ -14,7 +14,9 @@ three times a day by CI as the game and its players' data change.
   it gives, with amounts; the professions' names in all eleven of the game's languages (the
   recipes' come from the game itself).
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
-  (what players saw trainers teach and vendors sell, and what dropped) and AllTheThings (vendors and
+  (what players saw trainers teach and vendors sell, and what dropped), Chain Reaction's players
+  (trainers, vendors and recipes as the game showed them, recorded in game and gathered at
+  cr.danpiel.net) and AllTheThings (vendors and
   quests). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead, other
   sites or QuestieDB: see [NOTICE.md](NOTICE.md).
 - **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day

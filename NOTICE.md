@@ -23,6 +23,16 @@ this repository's `tools/make_data.py`. Each value in it comes from at least one
   Games (https://efficient.games), licensed under CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Changed: combined per recipe with the sources here,
   filtered, rounded.
+- **Chain Reaction's players** (the guild Chain Reaction, https://cr.danpiel.net): what they saw in
+  WoW Forever themselves, recorded by the addon Chain Reaction Companion
+  (https://github.com/Danpiel/ChainReactionCompanion) and gathered by CR Sidekick
+  (https://github.com/Danpiel/cr-sidekick) into the guild site's staging database, whose merged export
+  (https://cr.danpiel.net/api/gamedata/export.tar.gz) the build reads beside EG Link's: the trainers,
+  what they teach, at what skill and for how much, the vendors and what they sell, the recipes'
+  reagents and colours as the profession window showed them, and what recipe items were seen to drop
+  from.
+  Only WoW Forever's (its client builds and realms). Their own observations, given under the MIT
+  licence. Changed: combined with the sources here, filtered, rounded.
 - **AllTheThings**' WoW Forever database (https://github.com/ATTWoWAddon/AllTheThings,
   `.contrib/.db/forever`): the vendors that sell recipe items, the quests: who gives them and their
   side. MIT licence:
