@@ -43,6 +43,11 @@ own.
 - A release zip: https://github.com/Danpiel/LibForeverProfessions/releases/latest
   (`gh release download --repo Danpiel/LibForeverProfessions --pattern '*.zip'`). It also installs
   as an addon of its own.
+- The data as a public API and MCP server, always the newest release, free and with no key:
+  https://foreverdata.danpiel.net (search in every game language, records with their IDs resolved,
+  the whole dataset); MCP at `https://foreverdata.danpiel.net/mcp` (`claude mcp add --transport http
+  forever-data https://foreverdata.danpiel.net/mcp`). https://foreverdata.danpiel.net/llms.txt
+  describes it all.
 - The data without the game, as JSON:
   https://raw.githubusercontent.com/Danpiel/LibForeverProfessions/main/dataset/forever-professions.json
   `{ build, professions: [ { id, name, names, icon, trainers, recipes: [ { spell, name, names, skill,
