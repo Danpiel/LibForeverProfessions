@@ -31,6 +31,7 @@ lib.version = "2026.12.17"
 -- loaded after this one leaves the data as this copy put it.
 lib.loading = true
 lib.professions = {}
+lib.enchantItems = {}
 lib.sources = {}
 lib.vendorPrices = {}
 lib.npcs = {}
@@ -287,6 +288,15 @@ function lib:GetRecipeSources(recipe)
 		end
 	end
 	return out
+end
+
+--- An item that puts an enchantment on when used (an armor kit, a scope, a shield spike, an arcanum...):
+--- { spell (its use spell), enchant (the enchantment's ID, as item links carry it), slots ({ "INVTYPE_*", ... }),
+--- level (to use it), effects, amounts (as an enchanting recipe's) }; nil for any other item.
+--- @param itemID number
+--- @return table|nil enchantment
+function lib:GetItemEnchant(itemID)
+	return lib.enchantItems[itemID]
 end
 
 --- What vendors ask for an item (a reagent), in copper, without a reputation's discount; nil when no

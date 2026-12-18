@@ -168,6 +168,55 @@ Check(ones <= 10, "recipes learnt at 1 though not with the profession: " .. ones
 local bracer = LFP:GetRecipesByName("Enchant Bracer - Stamina")[1]
 Check(bracer and not bracer.item and bracer.slot == "INVTYPE_WRIST", "an enchantment: no item, its slot")
 
+-- enchantments: the ID item links carry, SpellItemEnchantment's effects and what they give
+local function CheckEnchant(e, who)
+	Check(type(e.enchant) == "number" and e.enchant > 0, "an enchantment's ID: " .. who)
+	-- (none where the game has no row of it: the release check stops on that)
+	Check(e.effects == nil or type(e.effects) == "table" and #e.effects > 0, "its effects: " .. who)
+	for _, ef in ipairs(e.effects or {}) do
+		Check(#ef == 3 and ef[1] > 0 and ef[2] % 1 == 0 and ef[3] % 1 == 0, "an effect: kind, argument, points: " .. who)
+	end
+	for key, n in pairs(e.amounts or {}) do
+		Check(type(key) == "string" and type(n) == "number" and n ~= 0, "an amount: " .. who)
+	end
+end
+local enchants, withAmounts = 0, 0
+for _, prof in ipairs(professions) do
+	for _, r in ipairs(prof.recipes) do
+		if r.slot then
+			CheckEnchant(r, r.name)
+			enchants = enchants + 1
+			withAmounts = withAmounts + (next(r.amounts or {}) and 1 or 0)
+		end
+		Check(not r.enchant or r.slot, "an enchantment has a slot: " .. r.name)
+	end
+end
+Check(enchants >= 150 and withAmounts >= enchants * 0.8, ("enchanting recipes %d, with amounts %d"):format(enchants, withAmounts))
+local superior = LFP:GetRecipe(20010)
+Check(superior.enchant == 1885 and superior.amounts and superior.amounts.str == 9, "Enchant Bracer - Superior Strength: enchantment 1885, +9 Strength")
+Check(LFP:GetRecipe(20034).enchant == 1900 and not LFP:GetRecipe(20034).amounts, "Crusader: enchantment 1900, a proc and no amounts")
+local allStats = LFP:GetRecipe(20025).amounts
+Check(allStats and allStats.str == 4 and allStats.agi == 4 and allStats.sta == 4 and allStats.int == 4 and allStats.spi == 4, "Greater Stats: +4 to each stat")
+local spellPower = LFP:GetRecipe(22749).amounts
+Check(spellPower and spellPower.sp == 30 and spellPower.heal == 30, "Spell Power: +30 spell damage and healing")
+local enchantItems = 0
+for item, e in pairs(LFP.enchantItems) do
+	enchantItems = enchantItems + 1
+	CheckEnchant(e, "item " .. item)
+	Check(LFP:GetItemEnchant(item) == e and type(e.spell) == "number", "an enchantment item and its spell: " .. item)
+	for _, slot in ipairs(e.slots or {}) do
+		Check(slot:find("^INVTYPE_"), "an enchantment item's slot: " .. item)
+	end
+end
+Check(enchantItems >= 30, "items that put an enchantment on: " .. enchantItems)
+local kit = LFP:GetItemEnchant(15564)
+Check(kit and kit.amounts.armor == 40 and kit.amounts.sta == 5 and #kit.slots == 4 and kit.level == 40, "Rugged Armor Kit: +40 armor, +5 stamina, on four slots, level 40")
+local kitRecipes = LFP:GetRecipesForItem(15564)
+Check(kitRecipes and kitRecipes[1] and LFP:GetProfessionOf(kitRecipes[1]).id == 165, "an armor kit: Leatherworking makes it")
+local focus = LFP:GetItemEnchant(18330)
+Check(focus and focus.slots[1] == "INVTYPE_HEAD" and focus.slots[2] == "INVTYPE_LEGS" and focus.amounts.sp == 8, "Arcanum of Focus: head or legs, +8 spell damage")
+Check(LFP:GetItemEnchant(2454) == nil and LFP:GetItemEnchant(16246) == nil, "no enchantment for other items, nor a formula")
+
 local items, counts = {}, {}
 for item, count in LFP:IterateReagents(str) do
 	items[#items + 1] = item

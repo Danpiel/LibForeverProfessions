@@ -61,8 +61,8 @@ jobs:
 
       - name: Check that the build can export the professions
         run: |
-          if ! grep -q -- '--export-professions' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ]; then
-            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --export-professions, --raidbots or tools/verify_export.py: push dLootTable's tools first"
+          if ! grep -q -- '--export-professions' dlt/tools/build_data.py || ! grep -q -- '"enchant_items"' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ]; then
+            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --export-professions with the enchantments, --raidbots or tools/verify_export.py: push dLootTable's tools first"
             exit 1
           fi
 

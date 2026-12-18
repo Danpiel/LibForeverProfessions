@@ -1,5 +1,996 @@
 {
  "build": "1.60.1.71427",
+ "enchant_items": {
+  "10546": {
+   "amounts": {
+    "weapon": 5
+   },
+   "effects": [
+    [
+     2,
+     0,
+     5
+    ]
+   ],
+   "enchant": 663,
+   "level": 30,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 12459
+  },
+  "10548": {
+   "amounts": {
+    "weapon": 7
+   },
+   "effects": [
+    [
+     2,
+     0,
+     7
+    ]
+   ],
+   "enchant": 664,
+   "level": 40,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 12460
+  },
+  "11622": {
+   "amounts": {
+    "mana": 150
+   },
+   "effects": [
+    [
+     3,
+     15345,
+     0
+    ]
+   ],
+   "enchant": 1483,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15340
+  },
+  "11642": {
+   "amounts": {
+    "health": 150
+   },
+   "effects": [
+    [
+     3,
+     15388,
+     0
+    ]
+   ],
+   "enchant": 1503,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15389
+  },
+  "11643": {
+   "amounts": {
+    "armor": 125
+   },
+   "effects": [
+    [
+     3,
+     15390,
+     0
+    ]
+   ],
+   "enchant": 1504,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15391
+  },
+  "11644": {
+   "amounts": {
+    "res_fire": 20
+   },
+   "effects": [
+    [
+     3,
+     15393,
+     0
+    ]
+   ],
+   "enchant": 1505,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15394
+  },
+  "11645": {
+   "amounts": {
+    "str": 8
+   },
+   "effects": [
+    [
+     3,
+     15396,
+     0
+    ]
+   ],
+   "enchant": 1506,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15397
+  },
+  "11646": {
+   "amounts": {
+    "sta": 8
+   },
+   "effects": [
+    [
+     3,
+     15399,
+     0
+    ]
+   ],
+   "enchant": 1507,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15400
+  },
+  "11647": {
+   "amounts": {
+    "agi": 8
+   },
+   "effects": [
+    [
+     3,
+     15401,
+     0
+    ]
+   ],
+   "enchant": 1508,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15402
+  },
+  "11648": {
+   "amounts": {
+    "int": 8
+   },
+   "effects": [
+    [
+     3,
+     15403,
+     0
+    ]
+   ],
+   "enchant": 1509,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15404
+  },
+  "11649": {
+   "amounts": {
+    "spi": 8
+   },
+   "effects": [
+    [
+     3,
+     15405,
+     0
+    ]
+   ],
+   "enchant": 1510,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 15406
+  },
+  "12645": {
+   "effects": [
+    [
+     3,
+     16624,
+     0
+    ]
+   ],
+   "enchant": 1704,
+   "slots": [
+    "INVTYPE_SHIELD"
+   ],
+   "spell": 16623
+  },
+  "15564": {
+   "amounts": {
+    "armor": 40,
+    "sta": 5
+   },
+   "effects": [
+    [
+     4,
+     0,
+     40
+    ],
+    [
+     5,
+     7,
+     5
+    ]
+   ],
+   "enchant": 8490,
+   "level": 40,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 19057
+  },
+  "18169": {
+   "amounts": {
+    "res_fire": 5
+   },
+   "effects": [
+    [
+     3,
+     14585,
+     0
+    ]
+   ],
+   "enchant": 2483,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22593
+  },
+  "18170": {
+   "amounts": {
+    "res_frost": 5
+   },
+   "effects": [
+    [
+     3,
+     14546,
+     0
+    ]
+   ],
+   "enchant": 2484,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22594
+  },
+  "18171": {
+   "amounts": {
+    "res_arcane": 5
+   },
+   "effects": [
+    [
+     3,
+     14707,
+     0
+    ]
+   ],
+   "enchant": 2485,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22598
+  },
+  "18172": {
+   "amounts": {
+    "res_nature": 5
+   },
+   "effects": [
+    [
+     3,
+     14626,
+     0
+    ]
+   ],
+   "enchant": 2486,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22597
+  },
+  "18173": {
+   "amounts": {
+    "res_shadow": 5
+   },
+   "effects": [
+    [
+     3,
+     14668,
+     0
+    ]
+   ],
+   "enchant": 2487,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22596
+  },
+  "18182": {
+   "amounts": {
+    "res_arcane": 5,
+    "res_fire": 5,
+    "res_frost": 5,
+    "res_holy": 5,
+    "res_nature": 5,
+    "res_shadow": 5
+   },
+   "effects": [
+    [
+     3,
+     18676,
+     0
+    ]
+   ],
+   "enchant": 2488,
+   "slots": [
+    "INVTYPE_SHOULDER"
+   ],
+   "spell": 22599
+  },
+  "18251": {
+   "amounts": {
+    "defense": 3
+   },
+   "effects": [
+    [
+     5,
+     12,
+     3
+    ]
+   ],
+   "enchant": 2503,
+   "level": 50,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 22725
+  },
+  "18283": {
+   "amounts": {
+    "hit": 3
+   },
+   "effects": [
+    [
+     3,
+     22780,
+     0
+    ]
+   ],
+   "enchant": 2523,
+   "level": 50,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 22779
+  },
+  "18329": {
+   "amounts": {
+    "haste": 1,
+    "ranged_haste": 1
+   },
+   "effects": [
+    [
+     3,
+     22841,
+     0
+    ]
+   ],
+   "enchant": 2543,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 22840
+  },
+  "18330": {
+   "amounts": {
+    "heal": 8,
+    "sp": 8
+   },
+   "effects": [
+    [
+     3,
+     22843,
+     0
+    ]
+   ],
+   "enchant": 2544,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 22844
+  },
+  "18331": {
+   "amounts": {
+    "dodge": 1
+   },
+   "effects": [
+    [
+     3,
+     22847,
+     0
+    ]
+   ],
+   "enchant": 2545,
+   "slots": [
+    "INVTYPE_HEAD",
+    "INVTYPE_LEGS"
+   ],
+   "spell": 22846
+  },
+  "19971": {
+   "amounts": {
+    "skill_356": 5
+   },
+   "effects": [
+    [
+     3,
+     24303,
+     0
+    ]
+   ],
+   "enchant": 2603,
+   "slots": [
+    "INVTYPE_2HWEAPON"
+   ],
+   "spell": 24302
+  },
+  "2304": {
+   "amounts": {
+    "armor": 8,
+    "sta": 1
+   },
+   "effects": [
+    [
+     4,
+     0,
+     8
+    ],
+    [
+     5,
+     7,
+     1
+    ]
+   ],
+   "enchant": 15,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 2831
+  },
+  "2313": {
+   "amounts": {
+    "armor": 16,
+    "sta": 2
+   },
+   "effects": [
+    [
+     4,
+     0,
+     16
+    ],
+    [
+     5,
+     7,
+     2
+    ]
+   ],
+   "enchant": 8481,
+   "level": 5,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 2832
+  },
+  "252436": {
+   "amounts": {
+    "armor": 16,
+    "heal": 2,
+    "sp": 2
+   },
+   "effects": [
+    [
+     4,
+     0,
+     16
+    ],
+    [
+     5,
+     45,
+     2
+    ]
+   ],
+   "enchant": 8482,
+   "level": 15,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254742
+  },
+  "252437": {
+   "amounts": {
+    "ap": 4,
+    "armor": 16,
+    "rap": 4
+   },
+   "effects": [
+    [
+     4,
+     0,
+     16
+    ],
+    [
+     5,
+     38,
+     4
+    ]
+   ],
+   "enchant": 8483,
+   "level": 15,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254740
+  },
+  "252452": {
+   "amounts": {
+    "armor": 24,
+    "heal": 4,
+    "sp": 4
+   },
+   "effects": [
+    [
+     4,
+     0,
+     24
+    ],
+    [
+     5,
+     45,
+     4
+    ]
+   ],
+   "enchant": 8485,
+   "level": 30,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254750
+  },
+  "252453": {
+   "amounts": {
+    "ap": 6,
+    "armor": 24,
+    "rap": 6
+   },
+   "effects": [
+    [
+     4,
+     0,
+     24
+    ],
+    [
+     5,
+     38,
+     6
+    ]
+   ],
+   "enchant": 8486,
+   "level": 30,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254748
+  },
+  "252462": {
+   "amounts": {
+    "armor": 32,
+    "heal": 5,
+    "sp": 5
+   },
+   "effects": [
+    [
+     4,
+     0,
+     32
+    ],
+    [
+     5,
+     45,
+     5
+    ]
+   ],
+   "enchant": 8489,
+   "level": 40,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254767
+  },
+  "252463": {
+   "amounts": {
+    "ap": 8,
+    "armor": 32,
+    "rap": 8
+   },
+   "effects": [
+    [
+     4,
+     0,
+     32
+    ],
+    [
+     5,
+     38,
+     8
+    ]
+   ],
+   "enchant": 8488,
+   "level": 40,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254768
+  },
+  "252487": {
+   "amounts": {
+    "armor": 40,
+    "heal": 6,
+    "sp": 6
+   },
+   "effects": [
+    [
+     4,
+     0,
+     40
+    ],
+    [
+     5,
+     45,
+     6
+    ]
+   ],
+   "enchant": 8492,
+   "level": 50,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254770
+  },
+  "252488": {
+   "amounts": {
+    "ap": 10,
+    "armor": 40,
+    "rap": 10
+   },
+   "effects": [
+    [
+     4,
+     0,
+     40
+    ],
+    [
+     5,
+     38,
+     10
+    ]
+   ],
+   "enchant": 8491,
+   "level": 50,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1254772
+  },
+  "279258": {
+   "amounts": {
+    "defense": 4,
+    "sta": 10
+   },
+   "effects": [
+    [
+     5,
+     12,
+     4
+    ],
+    [
+     5,
+     7,
+     10
+    ]
+   ],
+   "enchant": 8719,
+   "level": 60,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 1306907
+  },
+  "279272": {
+   "amounts": {
+    "crit": 2
+   },
+   "effects": [
+    [
+     3,
+     1310308,
+     0
+    ]
+   ],
+   "enchant": 8720,
+   "level": 60,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 1307050
+  },
+  "282707": {
+   "effects": [
+    [
+     3,
+     1314330,
+     0
+    ]
+   ],
+   "enchant": 8726,
+   "spell": 1314331
+  },
+  "4265": {
+   "amounts": {
+    "armor": 24,
+    "sta": 3
+   },
+   "effects": [
+    [
+     4,
+     0,
+     24
+    ],
+    [
+     5,
+     7,
+     3
+    ]
+   ],
+   "enchant": 8484,
+   "level": 20,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 2833
+  },
+  "4405": {
+   "amounts": {
+    "weapon": 1
+   },
+   "effects": [
+    [
+     2,
+     0,
+     1
+    ]
+   ],
+   "enchant": 30,
+   "level": 5,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 3974
+  },
+  "4406": {
+   "amounts": {
+    "weapon": 2
+   },
+   "effects": [
+    [
+     2,
+     0,
+     2
+    ]
+   ],
+   "enchant": 32,
+   "level": 10,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 3975
+  },
+  "4407": {
+   "amounts": {
+    "weapon": 3
+   },
+   "effects": [
+    [
+     2,
+     0,
+     3
+    ]
+   ],
+   "enchant": 33,
+   "level": 20,
+   "slots": [
+    "INVTYPE_RANGED"
+   ],
+   "spell": 3976
+  },
+  "5421": {
+   "effects": [
+    [
+     1,
+     6297,
+     15
+    ]
+   ],
+   "enchant": 36,
+   "slots": [
+    "INVTYPE_WEAPON"
+   ],
+   "spell": 6296
+  },
+  "6041": {
+   "effects": [
+    [
+     3,
+     7219,
+     0
+    ]
+   ],
+   "enchant": 37,
+   "slots": [
+    "INVTYPE_WEAPON"
+   ],
+   "spell": 7220
+  },
+  "6042": {
+   "effects": [
+    [
+     3,
+     9784,
+     0
+    ]
+   ],
+   "enchant": 43,
+   "slots": [
+    "INVTYPE_SHIELD"
+   ],
+   "spell": 7216
+  },
+  "6043": {
+   "amounts": {
+    "haste": 3
+   },
+   "effects": [
+    [
+     3,
+     7217,
+     0
+    ]
+   ],
+   "enchant": 34,
+   "slots": [
+    "INVTYPE_2HWEAPON"
+   ],
+   "spell": 7218
+  },
+  "7967": {
+   "effects": [
+    [
+     3,
+     9782,
+     0
+    ]
+   ],
+   "enchant": 463,
+   "slots": [
+    "INVTYPE_SHIELD"
+   ],
+   "spell": 9781
+  },
+  "7969": {
+   "amounts": {
+    "mount_speed": 4
+   },
+   "effects": [
+    [
+     3,
+     7215,
+     0
+    ]
+   ],
+   "enchant": 464,
+   "slots": [
+    "INVTYPE_FEET"
+   ],
+   "spell": 9783
+  },
+  "8173": {
+   "amounts": {
+    "armor": 32,
+    "sta": 4
+   },
+   "effects": [
+    [
+     4,
+     0,
+     32
+    ],
+    [
+     5,
+     7,
+     4
+    ]
+   ],
+   "enchant": 8487,
+   "level": 30,
+   "slots": [
+    "INVTYPE_CHEST",
+    "INVTYPE_LEGS",
+    "INVTYPE_FEET",
+    "INVTYPE_HAND"
+   ],
+   "spell": 10344
+  }
+ },
  "items": {
   "10001": {
    "name": "Black Mageweave Robe",
@@ -811,6 +1802,42 @@
   },
   "11615": {
    "name": "Plans: Dark Iron Shoulders",
+   "quality": 2
+  },
+  "11622": {
+   "name": "Lesser Arcanum of Rumination",
+   "quality": 2
+  },
+  "11642": {
+   "name": "Lesser Arcanum of Constitution",
+   "quality": 2
+  },
+  "11643": {
+   "name": "Lesser Arcanum of Tenacity",
+   "quality": 2
+  },
+  "11644": {
+   "name": "Lesser Arcanum of Resilience",
+   "quality": 2
+  },
+  "11645": {
+   "name": "Lesser Arcanum of Voracity",
+   "quality": 2
+  },
+  "11646": {
+   "name": "Lesser Arcanum of Voracity",
+   "quality": 2
+  },
+  "11647": {
+   "name": "Lesser Arcanum of Voracity",
+   "quality": 2
+  },
+  "11648": {
+   "name": "Lesser Arcanum of Voracity",
+   "quality": 2
+  },
+  "11649": {
+   "name": "Lesser Arcanum of Voracity",
    "quality": 2
   },
   "11754": {
@@ -3401,6 +4428,30 @@
    "name": "Force Reactive Disk",
    "quality": 4
   },
+  "18169": {
+   "name": "Flame Mantle of the Dawn",
+   "quality": 2
+  },
+  "18170": {
+   "name": "Frost Mantle of the Dawn",
+   "quality": 2
+  },
+  "18171": {
+   "name": "Arcane Mantle of the Dawn",
+   "quality": 2
+  },
+  "18172": {
+   "name": "Nature Mantle of the Dawn",
+   "quality": 2
+  },
+  "18173": {
+   "name": "Shadow Mantle of the Dawn",
+   "quality": 2
+  },
+  "18182": {
+   "name": "Chromatic Mantle of the Dawn",
+   "quality": 2
+  },
   "18232": {
    "name": "Field Repair Bot 74A",
    "quality": 1
@@ -3504,6 +4555,18 @@
   "18294": {
    "name": "Draught of Greater Water Breathing",
    "quality": 1
+  },
+  "18329": {
+   "name": "Arcanum of Rapidity",
+   "quality": 2
+  },
+  "18330": {
+   "name": "Arcanum of Focus",
+   "quality": 2
+  },
+  "18331": {
+   "name": "Arcanum of Protection",
+   "quality": 2
   },
   "18405": {
    "name": "Belt of the Archmage",
@@ -4116,6 +5179,10 @@
   "19943": {
    "name": "Massive Mojo",
    "quality": 1
+  },
+  "19971": {
+   "name": "High Test Eternium Fishing Line",
+   "quality": 2
   },
   "19998": {
    "name": "Bloodvine Lens",
@@ -12861,6 +13928,10 @@
    "name": "Schematic: Dented Goggles",
    "quality": 2
   },
+  "282707": {
+   "name": "Arcanum of Binding",
+   "quality": 2
+  },
   "2835": {
    "name": "Rough Stone",
    "quality": 1
@@ -14479,6 +15550,10 @@
   },
   "5373": {
    "name": "Lucky Charm",
+   "quality": 1
+  },
+  "5421": {
+   "name": "Fiery Blaze Enchantment",
    "quality": 1
   },
   "5465": {
@@ -45461,7 +46536,18 @@
      "yellow": 10
     },
     {
+     "amounts": {
+      "sta": 2
+     },
      "auto": true,
+     "effects": [
+      [
+       3,
+       7419,
+       0
+      ]
+     ],
+     "enchant": 41,
      "grey": 25,
      "name": "Enchant Bracer - Inferior Stamina",
      "names": {
@@ -45490,7 +46576,18 @@
      "yellow": 20
     },
     {
+     "amounts": {
+      "defense": 3
+     },
      "auto": true,
+     "effects": [
+      [
+       3,
+       7427,
+       0
+      ]
+     ],
+     "enchant": 924,
      "grey": 120,
      "name": "Enchant Bracer - Minor Deflect",
      "names": {
@@ -45589,6 +46686,17 @@
      "yellow": 75
     },
     {
+     "amounts": {
+      "sta": 2
+     },
+     "effects": [
+      [
+       3,
+       7419,
+       0
+      ]
+     ],
+     "enchant": 41,
      "grey": 110,
      "name": "Enchant Chest - Inferior Stamina",
      "names": {
@@ -45648,6 +46756,17 @@
      "yellow": 20
     },
     {
+     "amounts": {
+      "int": 2
+     },
+     "effects": [
+      [
+       3,
+       7442,
+       0
+      ]
+     ],
+     "enchant": 24,
      "grey": 120,
      "name": "Enchant Chest - Minor Intellect",
      "names": {
@@ -45677,6 +46796,14 @@
      "yellow": 80
     },
     {
+     "effects": [
+      [
+       3,
+       7445,
+       0
+      ]
+     ],
+     "enchant": 44,
      "grey": 130,
      "name": "Enchant Chest - Minor Absorption",
      "names": {
@@ -45706,6 +46833,22 @@
      "yellow": 90
     },
     {
+     "amounts": {
+      "res_arcane": 2,
+      "res_fire": 2,
+      "res_frost": 2,
+      "res_holy": 2,
+      "res_nature": 2,
+      "res_shadow": 2
+     },
+     "effects": [
+      [
+       3,
+       7452,
+       0
+      ]
+     ],
+     "enchant": 65,
      "grey": 135,
      "name": "Enchant Cloak - Minor Resistance",
      "names": {
@@ -45739,6 +46882,17 @@
      "yellow": 95
     },
     {
+     "amounts": {
+      "sta": 3
+     },
+     "effects": [
+      [
+       3,
+       7455,
+       0
+      ]
+     ],
+     "enchant": 66,
      "grey": 140,
      "name": "Enchant Bracer - Minor Stamina",
      "names": {
@@ -45768,6 +46922,17 @@
      "yellow": 100
     },
     {
+     "amounts": {
+      "sta": 3
+     },
+     "effects": [
+      [
+       3,
+       7747,
+       0
+      ]
+     ],
+     "enchant": 242,
      "grey": 145,
      "name": "Enchant Chest - Lesser Stamina",
      "names": {
@@ -45801,6 +46966,17 @@
      "yellow": 105
     },
     {
+     "amounts": {
+      "spi": 3
+     },
+     "effects": [
+      [
+       3,
+       7456,
+       0
+      ]
+     ],
+     "enchant": 243,
      "grey": 145,
      "name": "Enchant Bracer - Minor Spirit",
      "names": {
@@ -45830,6 +47006,17 @@
      "yellow": 105
     },
     {
+     "amounts": {
+      "armor": 10
+     },
+     "effects": [
+      [
+       4,
+       0,
+       10
+      ]
+     ],
+     "enchant": 783,
      "grey": 150,
      "name": "Enchant Cloak - Minor Protection",
      "names": {
@@ -45893,6 +47080,17 @@
      "yellow": 110
     },
     {
+     "amounts": {
+      "int": 3
+     },
+     "effects": [
+      [
+       3,
+       7773,
+       0
+      ]
+     ],
+     "enchant": 246,
      "grey": 150,
      "name": "Enchant Bracer - Minor Intellect",
      "names": {
@@ -45922,6 +47120,17 @@
      "yellow": 110
     },
     {
+     "amounts": {
+      "int": 3
+     },
+     "effects": [
+      [
+       3,
+       7773,
+       0
+      ]
+     ],
+     "enchant": 246,
      "grey": 155,
      "name": "Enchant Chest - Lesser Intellect",
      "names": {
@@ -45951,6 +47160,17 @@
      "yellow": 115
     },
     {
+     "amounts": {
+      "agi": 3
+     },
+     "effects": [
+      [
+       3,
+       7778,
+       0
+      ]
+     ],
+     "enchant": 247,
      "grey": 155,
      "name": "Enchant Bracer - Minor Agility",
      "names": {
@@ -45984,6 +47204,17 @@
      "yellow": 115
     },
     {
+     "amounts": {
+      "str": 3
+     },
+     "effects": [
+      [
+       3,
+       7780,
+       0
+      ]
+     ],
+     "enchant": 248,
      "grey": 155,
      "name": "Enchant Bracer - Minor Strength",
      "names": {
@@ -46013,6 +47244,17 @@
      "yellow": 115
     },
     {
+     "amounts": {
+      "slay_beast": 2
+     },
+     "effects": [
+      [
+       3,
+       7784,
+       0
+      ]
+     ],
+     "enchant": 249,
      "grey": 160,
      "name": "Enchant Weapon - Minor Beastslayer",
      "names": {
@@ -46046,6 +47288,17 @@
      "yellow": 120
     },
     {
+     "amounts": {
+      "weapon": 1
+     },
+     "effects": [
+      [
+       2,
+       0,
+       1
+      ]
+     ],
+     "enchant": 250,
      "grey": 160,
      "name": "Enchant Weapon - Minor Striking",
      "names": {
@@ -46083,6 +47336,23 @@
      "yellow": 120
     },
     {
+     "amounts": {
+      "heal": 8,
+      "sp": 3
+     },
+     "effects": [
+      [
+       5,
+       41,
+       8
+      ],
+      [
+       5,
+       42,
+       3
+      ]
+     ],
+     "enchant": 8208,
      "grey": 160,
      "name": "Enchant Bracer - Minor Healing Power",
      "names": {
@@ -46112,6 +47382,17 @@
      "yellow": 120
     },
     {
+     "amounts": {
+      "weapon": 4
+     },
+     "effects": [
+      [
+       2,
+       0,
+       4
+      ]
+     ],
+     "enchant": 805,
      "grey": 170,
      "name": "Enchant 2H Weapon - Minor Impact",
      "names": {
@@ -46145,6 +47426,17 @@
      "yellow": 130
     },
     {
+     "amounts": {
+      "int": 5
+     },
+     "effects": [
+      [
+       5,
+       5,
+       5
+      ]
+     ],
+     "enchant": 723,
      "grey": 170,
      "name": "Enchant 2H Weapon - Lesser Intellect",
      "names": {
@@ -46212,6 +47504,17 @@
      "yellow": 130
     },
     {
+     "amounts": {
+      "sta": 3
+     },
+     "effects": [
+      [
+       3,
+       7455,
+       0
+      ]
+     ],
+     "enchant": 66,
      "grey": 170,
      "name": "Enchant Shield - Minor Stamina",
      "names": {
@@ -46245,6 +47548,17 @@
      "yellow": 130
     },
     {
+     "amounts": {
+      "spi": 5
+     },
+     "effects": [
+      [
+       3,
+       13368,
+       0
+      ]
+     ],
+     "enchant": 851,
      "grey": 175,
      "name": "Enchant 2H Weapon - Lesser Spirit",
      "names": {
@@ -46278,6 +47592,17 @@
      "yellow": 135
     },
     {
+     "amounts": {
+      "agi": 3
+     },
+     "effects": [
+      [
+       3,
+       7778,
+       0
+      ]
+     ],
+     "enchant": 247,
      "grey": 175,
      "name": "Enchant Cloak - Minor Agility",
      "names": {
@@ -46307,6 +47632,17 @@
      "yellow": 135
     },
     {
+     "amounts": {
+      "armor": 20
+     },
+     "effects": [
+      [
+       4,
+       0,
+       20
+      ]
+     ],
+     "enchant": 744,
      "grey": 180,
      "name": "Enchant Cloak - Lesser Protection",
      "names": {
@@ -46340,6 +47676,17 @@
      "yellow": 140
     },
     {
+     "amounts": {
+      "armor": 30
+     },
+     "effects": [
+      [
+       4,
+       0,
+       30
+      ]
+     ],
+     "enchant": 848,
      "grey": 180,
      "name": "Enchant Shield - Lesser Protection",
      "names": {
@@ -46403,6 +47750,17 @@
      "yellow": 120
     },
     {
+     "amounts": {
+      "sta": 4
+     },
+     "effects": [
+      [
+       3,
+       7850,
+       0
+      ]
+     ],
+     "enchant": 254,
      "grey": 185,
      "name": "Enchant Chest - Stamina",
      "names": {
@@ -46436,6 +47794,17 @@
      "yellow": 145
     },
     {
+     "amounts": {
+      "spi": 4
+     },
+     "effects": [
+      [
+       5,
+       6,
+       4
+      ]
+     ],
+     "enchant": 8203,
      "grey": 185,
      "name": "Enchant Bracer - Lesser Spirit",
      "names": {
@@ -46465,6 +47834,17 @@
      "yellow": 145
     },
     {
+     "amounts": {
+      "res_fire": 10
+     },
+     "effects": [
+      [
+       3,
+       1248239,
+       0
+      ]
+     ],
+     "enchant": 256,
      "grey": 190,
      "name": "Enchant Cloak - Lesser Fire Resistance",
      "names": {
@@ -46498,6 +47878,17 @@
      "yellow": 150
     },
     {
+     "amounts": {
+      "sta": 3
+     },
+     "effects": [
+      [
+       3,
+       7455,
+       0
+      ]
+     ],
+     "enchant": 66,
      "grey": 190,
      "name": "Enchant Boots - Minor Stamina",
      "names": {
@@ -46528,6 +47919,17 @@
      "yellow": 150
     },
     {
+     "amounts": {
+      "agi": 3
+     },
+     "effects": [
+      [
+       3,
+       7778,
+       0
+      ]
+     ],
+     "enchant": 247,
      "grey": 190,
      "name": "Enchant Boots - Minor Agility",
      "names": {
@@ -46678,6 +48080,17 @@
      "yellow": 140
     },
     {
+     "amounts": {
+      "spi": 3
+     },
+     "effects": [
+      [
+       3,
+       7851,
+       0
+      ]
+     ],
+     "enchant": 255,
      "grey": 195,
      "name": "Enchant Shield - Lesser Spirit",
      "names": {
@@ -46711,6 +48124,17 @@
      "yellow": 155
     },
     {
+     "amounts": {
+      "sta": 4
+     },
+     "effects": [
+      [
+       3,
+       7850,
+       0
+      ]
+     ],
+     "enchant": 254,
      "grey": 195,
      "name": "Enchant Bracer - Lesser Stamina",
      "names": {
@@ -46740,6 +48164,17 @@
      "yellow": 155
     },
     {
+     "amounts": {
+      "res_shadow": 10
+     },
+     "effects": [
+      [
+       3,
+       13523,
+       0
+      ]
+     ],
+     "enchant": 804,
      "grey": 200,
      "name": "Enchant Cloak - Lesser Shadow Resistance",
      "names": {
@@ -46952,6 +48387,14 @@
      "yellow": 140
     },
     {
+     "effects": [
+      [
+       3,
+       1248758,
+       0
+      ]
+     ],
+     "enchant": 8216,
      "grey": 180,
      "name": "Enchant Weapon - Insight",
      "names": {
@@ -46997,6 +48440,14 @@
      "yellow": 140
     },
     {
+     "effects": [
+      [
+       3,
+       1248761,
+       0
+      ]
+     ],
+     "enchant": 8721,
      "grey": 180,
      "name": "Enchant Weapon - Recovery",
      "names": {
@@ -47042,6 +48493,14 @@
      "yellow": 140
     },
     {
+     "effects": [
+      [
+       3,
+       1248806,
+       0
+      ]
+     ],
+     "enchant": 8217,
      "grey": 180,
      "name": "Enchant Weapon - Revelation",
      "names": {
@@ -47117,6 +48576,17 @@
      "yellow": 140
     },
     {
+     "amounts": {
+      "weapon": 2
+     },
+     "effects": [
+      [
+       2,
+       0,
+       2
+      ]
+     ],
+     "enchant": 241,
      "grey": 205,
      "name": "Enchant Weapon - Lesser Striking",
      "names": {
@@ -47150,6 +48620,17 @@
      "yellow": 165
     },
     {
+     "amounts": {
+      "str": 4
+     },
+     "effects": [
+      [
+       5,
+       4,
+       4
+      ]
+     ],
+     "enchant": 823,
      "grey": 205,
      "name": "Enchant Bracer - Lesser Strength",
      "names": {
@@ -47179,6 +48660,14 @@
      "yellow": 165
     },
     {
+     "effects": [
+      [
+       3,
+       7446,
+       0
+      ]
+     ],
+     "enchant": 63,
      "grey": 205,
      "name": "Enchant Chest - Lesser Absorption",
      "names": {
@@ -47216,6 +48705,17 @@
      "yellow": 165
     },
     {
+     "amounts": {
+      "agi": 4
+     },
+     "effects": [
+      [
+       5,
+       3,
+       4
+      ]
+     ],
+     "enchant": 8204,
      "grey": 205,
      "name": "Enchant Bracer - Lesser Agility",
      "names": {
@@ -47245,6 +48745,17 @@
      "yellow": 165
     },
     {
+     "amounts": {
+      "weapon": 5
+     },
+     "effects": [
+      [
+       2,
+       0,
+       5
+      ]
+     ],
+     "enchant": 1897,
      "grey": 210,
      "name": "Enchant 2H Weapon - Lesser Impact",
      "names": {
@@ -47278,6 +48789,17 @@
      "yellow": 170
     },
     {
+     "amounts": {
+      "int": 4
+     },
+     "effects": [
+      [
+       3,
+       13606,
+       0
+      ]
+     ],
+     "enchant": 843,
      "grey": 210,
      "name": "Enchant Chest - Intellect",
      "names": {
@@ -47307,6 +48829,17 @@
      "yellow": 170
     },
     {
+     "amounts": {
+      "skill_186": 2
+     },
+     "effects": [
+      [
+       3,
+       13611,
+       0
+      ]
+     ],
+     "enchant": 844,
      "grey": 210,
      "name": "Enchant Gloves - Mining",
      "names": {
@@ -47340,6 +48873,17 @@
      "yellow": 170
     },
     {
+     "amounts": {
+      "skill_182": 2
+     },
+     "effects": [
+      [
+       3,
+       13614,
+       0
+      ]
+     ],
+     "enchant": 845,
      "grey": 210,
      "name": "Enchant Gloves - Herbalism",
      "names": {
@@ -47373,6 +48917,17 @@
      "yellow": 170
     },
     {
+     "amounts": {
+      "skill_356": 2
+     },
+     "effects": [
+      [
+       3,
+       13615,
+       0
+      ]
+     ],
+     "enchant": 846,
      "grey": 210,
      "name": "Enchant Gloves - Fishing",
      "names": {
@@ -47444,6 +48999,17 @@
      "yellow": 160
     },
     {
+     "amounts": {
+      "int": 3
+     },
+     "effects": [
+      [
+       5,
+       5,
+       3
+      ]
+     ],
+     "enchant": 8734,
      "grey": 215,
      "name": "Enchant Bracer - Lesser Intellect",
      "names": {
@@ -47473,6 +49039,21 @@
      "yellow": 175
     },
     {
+     "amounts": {
+      "agi": 1,
+      "int": 1,
+      "spi": 1,
+      "sta": 1,
+      "str": 1
+     },
+     "effects": [
+      [
+       3,
+       13624,
+       0
+      ]
+     ],
+     "enchant": 847,
      "grey": 215,
      "name": "Enchant Chest - Minor Stats",
      "names": {
@@ -47548,6 +49129,17 @@
      "yellow": 175
     },
     {
+     "amounts": {
+      "sta": 5
+     },
+     "effects": [
+      [
+       3,
+       13370,
+       0
+      ]
+     ],
+     "enchant": 852,
      "grey": 215,
      "name": "Enchant Shield - Lesser Stamina",
      "names": {
@@ -47577,6 +49169,17 @@
      "yellow": 175
     },
     {
+     "amounts": {
+      "armor": 30
+     },
+     "effects": [
+      [
+       4,
+       0,
+       30
+      ]
+     ],
+     "enchant": 848,
      "grey": 215,
      "name": "Enchant Cloak - Defense",
      "names": {
@@ -47643,6 +49246,17 @@
      "yellow": 175
     },
     {
+     "amounts": {
+      "agi": 4
+     },
+     "effects": [
+      [
+       5,
+       3,
+       4
+      ]
+     ],
+     "enchant": 8204,
      "grey": 220,
      "name": "Enchant Boots - Lesser Agility",
      "names": {
@@ -47672,6 +49286,17 @@
      "yellow": 180
     },
     {
+     "amounts": {
+      "sta": 6
+     },
+     "effects": [
+      [
+       3,
+       13639,
+       0
+      ]
+     ],
+     "enchant": 850,
      "grey": 220,
      "name": "Enchant Chest - Greater Stamina",
      "names": {
@@ -47701,6 +49326,17 @@
      "yellow": 180
     },
     {
+     "amounts": {
+      "spi": 5
+     },
+     "effects": [
+      [
+       3,
+       13368,
+       0
+      ]
+     ],
+     "enchant": 851,
      "grey": 225,
      "name": "Enchant Bracer - Spirit",
      "names": {
@@ -47730,6 +49366,17 @@
      "yellow": 185
     },
     {
+     "amounts": {
+      "sta": 4
+     },
+     "effects": [
+      [
+       3,
+       7850,
+       0
+      ]
+     ],
+     "enchant": 254,
      "grey": 230,
      "name": "Enchant Boots - Lesser Stamina",
      "names": {
@@ -47759,6 +49406,17 @@
      "yellow": 190
     },
     {
+     "amounts": {
+      "defense": 5
+     },
+     "effects": [
+      [
+       3,
+       13930,
+       0
+      ]
+     ],
+     "enchant": 925,
      "grey": 230,
      "name": "Enchant Bracer - Lesser Deflection",
      "names": {
@@ -47792,6 +49450,17 @@
      "yellow": 190
     },
     {
+     "amounts": {
+      "sta": 5
+     },
+     "effects": [
+      [
+       3,
+       13370,
+       0
+      ]
+     ],
+     "enchant": 852,
      "grey": 230,
      "name": "Enchant Bracer - Stamina",
      "names": {
@@ -47821,6 +49490,17 @@
      "yellow": 190
     },
     {
+     "amounts": {
+      "slay_beast": 6
+     },
+     "effects": [
+      [
+       3,
+       13650,
+       0
+      ]
+     ],
+     "enchant": 853,
      "grey": 235,
      "name": "Enchant Weapon - Lesser Beastslayer",
      "names": {
@@ -47854,6 +49534,17 @@
      "yellow": 195
     },
     {
+     "amounts": {
+      "slay_elemental": 6
+     },
+     "effects": [
+      [
+       3,
+       13651,
+       0
+      ]
+     ],
+     "enchant": 854,
      "grey": 235,
      "name": "Enchant Weapon - Lesser Elemental Slayer",
      "names": {
@@ -47887,6 +49578,17 @@
      "yellow": 195
     },
     {
+     "amounts": {
+      "res_fire": 12
+     },
+     "effects": [
+      [
+       5,
+       51,
+       12
+      ]
+     ],
+     "enchant": 2463,
      "grey": 235,
      "name": "Enchant Cloak - Fire Resistance",
      "names": {
@@ -47957,6 +49659,17 @@
      "yellow": 195
     },
     {
+     "amounts": {
+      "spi": 5
+     },
+     "effects": [
+      [
+       3,
+       13368,
+       0
+      ]
+     ],
+     "enchant": 851,
      "grey": 240,
      "name": "Enchant Shield - Spirit",
      "names": {
@@ -47990,6 +49703,17 @@
      "yellow": 200
     },
     {
+     "amounts": {
+      "str": 5
+     },
+     "effects": [
+      [
+       3,
+       13372,
+       0
+      ]
+     ],
+     "enchant": 856,
      "grey": 240,
      "name": "Enchant Bracer - Strength",
      "names": {
@@ -48019,6 +49743,17 @@
      "yellow": 200
     },
     {
+     "amounts": {
+      "int": 6
+     },
+     "effects": [
+      [
+       3,
+       13664,
+       0
+      ]
+     ],
+     "enchant": 857,
      "grey": 245,
      "name": "Enchant Chest - Greater Intellect",
      "names": {
@@ -48085,6 +49820,17 @@
      "yellow": 205
     },
     {
+     "amounts": {
+      "spi": 4
+     },
+     "effects": [
+      [
+       5,
+       6,
+       4
+      ]
+     ],
+     "enchant": 8203,
      "grey": 250,
      "name": "Enchant Boots - Lesser Spirit",
      "names": {
@@ -48114,6 +49860,17 @@
      "yellow": 210
     },
     {
+     "amounts": {
+      "sp_frost": 15
+     },
+     "effects": [
+      [
+       3,
+       21930,
+       0
+      ]
+     ],
+     "enchant": 2443,
      "grey": 250,
      "name": "Enchant Weapon - Winter's Might",
      "names": {
@@ -48155,6 +49912,17 @@
      "yellow": 210
     },
     {
+     "amounts": {
+      "agi": 5
+     },
+     "effects": [
+      [
+       3,
+       13365,
+       0
+      ]
+     ],
+     "enchant": 904,
      "grey": 265,
      "name": "Enchant Bracer - Agility",
      "names": {
@@ -48220,6 +49988,17 @@
      "yellow": 195
     },
     {
+     "amounts": {
+      "block": 2
+     },
+     "effects": [
+      [
+       3,
+       13690,
+       0
+      ]
+     ],
+     "enchant": 863,
      "grey": 255,
      "name": "Enchant Shield - Lesser Block",
      "names": {
@@ -48257,6 +50036,17 @@
      "yellow": 215
     },
     {
+     "amounts": {
+      "weapon": 3
+     },
+     "effects": [
+      [
+       2,
+       0,
+       3
+      ]
+     ],
+     "enchant": 943,
      "grey": 255,
      "name": "Enchant Weapon - Striking",
      "names": {
@@ -48327,6 +50117,17 @@
      "yellow": 210
     },
     {
+     "amounts": {
+      "weapon": 6
+     },
+     "effects": [
+      [
+       2,
+       0,
+       6
+      ]
+     ],
+     "enchant": 8205,
      "grey": 260,
      "name": "Enchant 2H Weapon - Impact",
      "names": {
@@ -48360,6 +50161,17 @@
      "yellow": 220
     },
     {
+     "amounts": {
+      "skill_393": 5
+     },
+     "effects": [
+      [
+       3,
+       13697,
+       0
+      ]
+     ],
+     "enchant": 865,
      "grey": 260,
      "name": "Enchant Gloves - Skinning",
      "names": {
@@ -48393,6 +50205,21 @@
      "yellow": 220
     },
     {
+     "amounts": {
+      "agi": 2,
+      "int": 2,
+      "spi": 2,
+      "sta": 2,
+      "str": 2
+     },
+     "effects": [
+      [
+       3,
+       13625,
+       0
+      ]
+     ],
+     "enchant": 866,
      "grey": 260,
      "name": "Enchant Chest - Lesser Stats",
      "names": {
@@ -48468,6 +50295,17 @@
      "yellow": 220
     },
     {
+     "amounts": {
+      "armor": 60
+     },
+     "effects": [
+      [
+       4,
+       0,
+       60
+      ]
+     ],
+     "enchant": 884,
      "grey": 265,
      "name": "Enchant Cloak - Greater Defense",
      "names": {
@@ -48497,6 +50335,22 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "res_arcane": 3,
+      "res_fire": 3,
+      "res_frost": 3,
+      "res_holy": 3,
+      "res_nature": 3,
+      "res_shadow": 3
+     },
+     "effects": [
+      [
+       3,
+       13796,
+       0
+      ]
+     ],
+     "enchant": 903,
      "grey": 265,
      "name": "Enchant Cloak - Resistance",
      "names": {
@@ -48526,6 +50380,23 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "heal": 16,
+      "sp": 6
+     },
+     "effects": [
+      [
+       5,
+       41,
+       16
+      ],
+      [
+       5,
+       42,
+       6
+      ]
+     ],
+     "enchant": 8209,
      "grey": 265,
      "name": "Enchant Bracer - Lesser Healing Power",
      "names": {
@@ -48696,6 +50567,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "str": 5
+     },
+     "effects": [
+      [
+       3,
+       13372,
+       0
+      ]
+     ],
+     "enchant": 856,
      "grey": 265,
      "name": "Enchant Necklace - Strength",
      "names": {
@@ -48741,6 +50623,18 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "heal": 6,
+      "sp": 6
+     },
+     "effects": [
+      [
+       5,
+       45,
+       6
+      ]
+     ],
+     "enchant": 8218,
      "grey": 265,
      "name": "Enchant Necklace - Spell Power",
      "names": {
@@ -48786,6 +50680,23 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "heal": 11,
+      "sp": 4
+     },
+     "effects": [
+      [
+       5,
+       41,
+       11
+      ],
+      [
+       5,
+       42,
+       4
+      ]
+     ],
+     "enchant": 8219,
      "grey": 265,
      "name": "Enchant Necklace - Healing Power",
      "names": {
@@ -48831,6 +50742,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "agi": 5
+     },
+     "effects": [
+      [
+       3,
+       13365,
+       0
+      ]
+     ],
+     "enchant": 904,
      "grey": 265,
      "name": "Enchant Necklace - Agility",
      "names": {
@@ -48876,6 +50798,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "defense": 5
+     },
+     "effects": [
+      [
+       3,
+       13930,
+       0
+      ]
+     ],
+     "enchant": 925,
      "grey": 265,
      "name": "Enchant Necklace - Deflection",
      "names": {
@@ -48921,6 +50854,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "agi": 7
+     },
+     "effects": [
+      [
+       3,
+       13823,
+       0
+      ]
+     ],
+     "enchant": 1887,
      "grey": 270,
      "name": "Enchant Gloves - Agility",
      "names": {
@@ -48950,6 +50894,17 @@
      "yellow": 230
     },
     {
+     "amounts": {
+      "sta": 7
+     },
+     "effects": [
+      [
+       3,
+       13827,
+       0
+      ]
+     ],
+     "enchant": 929,
      "grey": 270,
      "name": "Enchant Shield - Stamina",
      "names": {
@@ -48979,6 +50934,17 @@
      "yellow": 230
     },
     {
+     "amounts": {
+      "int": 5
+     },
+     "effects": [
+      [
+       3,
+       13366,
+       0
+      ]
+     ],
+     "enchant": 905,
      "grey": 270,
      "name": "Enchant Bracer - Intellect",
      "names": {
@@ -49008,6 +50974,17 @@
      "yellow": 230
     },
     {
+     "amounts": {
+      "agi": 9
+     },
+     "effects": [
+      [
+       3,
+       19989,
+       0
+      ]
+     ],
+     "enchant": 2618,
      "grey": 270,
      "name": "Enchant 2H Weapon - Lesser Agility",
      "names": {},
@@ -49035,6 +51012,17 @@
      "yellow": 230
     },
     {
+     "amounts": {
+      "sta": 5
+     },
+     "effects": [
+      [
+       3,
+       13370,
+       0
+      ]
+     ],
+     "enchant": 852,
      "grey": 275,
      "name": "Enchant Boots - Stamina",
      "names": {
@@ -49064,6 +51052,17 @@
      "yellow": 235
     },
     {
+     "amounts": {
+      "skill_186": 5
+     },
+     "effects": [
+      [
+       3,
+       13838,
+       0
+      ]
+     ],
+     "enchant": 906,
      "grey": 275,
      "name": "Enchant Gloves - Advanced Mining",
      "names": {
@@ -49348,6 +51347,14 @@
      "yellow": 225
     },
     {
+     "effects": [
+      [
+       3,
+       1249072,
+       0
+      ]
+     ],
+     "enchant": 8220,
      "grey": 265,
      "name": "Enchant Chest - Absorption",
      "names": {
@@ -49385,6 +51392,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "spi": 7
+     },
+     "effects": [
+      [
+       3,
+       13826,
+       0
+      ]
+     ],
+     "enchant": 907,
      "grey": 280,
      "name": "Enchant Bracer - Greater Spirit",
      "names": {
@@ -49418,6 +51436,17 @@
      "yellow": 240
     },
     {
+     "amounts": {
+      "sta": 8
+     },
+     "effects": [
+      [
+       3,
+       13862,
+       0
+      ]
+     ],
+     "enchant": 908,
      "grey": 280,
      "name": "Enchant Chest - Superior Stamina",
      "names": {
@@ -49447,6 +51476,17 @@
      "yellow": 240
     },
     {
+     "amounts": {
+      "str": 15
+     },
+     "effects": [
+      [
+       3,
+       23793,
+       0
+      ]
+     ],
+     "enchant": 2563,
      "grey": 280,
      "name": "Enchant 2H Weapon - Lesser Strength",
      "names": {},
@@ -49474,6 +51514,19 @@
      "yellow": 240
     },
     {
+     "effects": [
+      [
+       3,
+       435467,
+       0
+      ],
+      [
+       3,
+       442206,
+       0
+      ]
+     ],
+     "enchant": 7210,
      "grey": 235,
      "name": "Enchant Weapon - Dismantle",
      "names": {
@@ -49511,6 +51564,17 @@
      "yellow": 200
     },
     {
+     "amounts": {
+      "thorns": 9
+     },
+     "effects": [
+      [
+       3,
+       435901,
+       0
+      ]
+     ],
+     "enchant": 7223,
      "grey": 240,
      "name": "Enchant Chest - Retricutioner",
      "names": {
@@ -49574,6 +51638,17 @@
      "yellow": 225
     },
     {
+     "amounts": {
+      "skill_182": 5
+     },
+     "effects": [
+      [
+       3,
+       13839,
+       0
+      ]
+     ],
+     "enchant": 909,
      "grey": 285,
      "name": "Enchant Gloves - Advanced Herbalism",
      "names": {
@@ -49607,6 +51682,17 @@
      "yellow": 245
     },
     {
+     "amounts": {
+      "agi": 3
+     },
+     "effects": [
+      [
+       3,
+       13364,
+       0
+      ]
+     ],
+     "enchant": 849,
      "grey": 285,
      "name": "Enchant Cloak - Lesser Agility",
      "names": {
@@ -49636,6 +51722,17 @@
      "yellow": 245
     },
     {
+     "amounts": {
+      "str": 7
+     },
+     "effects": [
+      [
+       3,
+       13828,
+       0
+      ]
+     ],
+     "enchant": 927,
      "grey": 285,
      "name": "Enchant Gloves - Strength",
      "names": {
@@ -49669,6 +51766,17 @@
      "yellow": 245
     },
     {
+     "amounts": {
+      "speed": 4
+     },
+     "effects": [
+      [
+       3,
+       13889,
+       0
+      ]
+     ],
+     "enchant": 911,
      "grey": 285,
      "name": "Enchant Boots - Minor Speed",
      "names": {
@@ -49706,6 +51814,14 @@
      "yellow": 245
     },
     {
+     "effects": [
+      [
+       1,
+       13907,
+       0
+      ]
+     ],
+     "enchant": 912,
      "grey": 290,
      "name": "Enchant Weapon - Demonslaying",
      "names": {
@@ -49743,6 +51859,17 @@
      "yellow": 250
     },
     {
+     "amounts": {
+      "defense": 7
+     },
+     "effects": [
+      [
+       3,
+       13922,
+       0
+      ]
+     ],
+     "enchant": 923,
      "grey": 295,
      "name": "Enchant Bracer - Deflection",
      "names": {
@@ -49776,6 +51903,17 @@
      "yellow": 255
     },
     {
+     "amounts": {
+      "res_frost": 8
+     },
+     "effects": [
+      [
+       3,
+       13923,
+       0
+      ]
+     ],
+     "enchant": 926,
      "grey": 295,
      "name": "Enchant Shield - Frost Resistance",
      "names": {
@@ -49809,6 +51947,17 @@
      "yellow": 255
     },
     {
+     "amounts": {
+      "agi": 7
+     },
+     "effects": [
+      [
+       3,
+       13823,
+       0
+      ]
+     ],
+     "enchant": 1887,
      "grey": 300,
      "name": "Enchant Bracer - Greater Agility",
      "names": {
@@ -49842,6 +51991,17 @@
      "yellow": 260
     },
     {
+     "amounts": {
+      "sta": 7
+     },
+     "effects": [
+      [
+       3,
+       13827,
+       0
+      ]
+     ],
+     "enchant": 929,
      "grey": 305,
      "name": "Enchant Bracer - Greater Stamina",
      "names": {
@@ -49908,6 +52068,17 @@
      "yellow": 265
     },
     {
+     "amounts": {
+      "spi": 7
+     },
+     "effects": [
+      [
+       3,
+       13826,
+       0
+      ]
+     ],
+     "enchant": 907,
      "grey": 290,
      "name": "Enchant Shield - Greater Spirit",
      "names": {
@@ -49940,6 +52111,17 @@
      "yellow": 250
     },
     {
+     "amounts": {
+      "int": 8
+     },
+     "effects": [
+      [
+       3,
+       13918,
+       0
+      ]
+     ],
+     "enchant": 913,
      "grey": 290,
      "name": "Enchant Chest - Superior Intellect",
      "names": {
@@ -50064,6 +52246,17 @@
      "yellow": 260
     },
     {
+     "amounts": {
+      "mount_speed": 2
+     },
+     "effects": [
+      [
+       3,
+       13927,
+       0
+      ]
+     ],
+     "enchant": 930,
      "grey": 310,
      "name": "Enchant Gloves - Riding Skill",
      "names": {
@@ -50097,6 +52290,14 @@
      "yellow": 270
     },
     {
+     "effects": [
+      [
+       5,
+       114,
+       10
+      ]
+     ],
+     "enchant": 8210,
      "grey": 310,
      "name": "Enchant Gloves - Advanced Skinning",
      "names": {
@@ -50130,6 +52331,17 @@
      "yellow": 270
     },
     {
+     "amounts": {
+      "agi": 5
+     },
+     "effects": [
+      [
+       3,
+       13365,
+       0
+      ]
+     ],
+     "enchant": 904,
      "grey": 295,
      "name": "Enchant Boots - Agility",
      "names": {
@@ -50158,6 +52370,17 @@
      "yellow": 255
     },
     {
+     "amounts": {
+      "int": 7
+     },
+     "effects": [
+      [
+       3,
+       13825,
+       0
+      ]
+     ],
+     "enchant": 1883,
      "grey": 315,
      "name": "Enchant Bracer - Greater Intellect",
      "names": {
@@ -50187,6 +52410,17 @@
      "yellow": 275
     },
     {
+     "amounts": {
+      "weapon": 7
+     },
+     "effects": [
+      [
+       2,
+       0,
+       7
+      ]
+     ],
+     "enchant": 963,
      "grey": 300,
      "name": "Enchant 2H Weapon - Greater Impact",
      "names": {
@@ -50219,6 +52453,17 @@
      "yellow": 260
     },
     {
+     "amounts": {
+      "str": 7
+     },
+     "effects": [
+      [
+       3,
+       13828,
+       0
+      ]
+     ],
+     "enchant": 927,
      "grey": 300,
      "name": "Enchant Bracer - Greater Strength",
      "names": {
@@ -50251,6 +52496,17 @@
      "yellow": 260
     },
     {
+     "amounts": {
+      "sta": 7
+     },
+     "effects": [
+      [
+       3,
+       13827,
+       0
+      ]
+     ],
+     "enchant": 929,
      "grey": 320,
      "name": "Enchant Boots - Greater Stamina",
      "names": {
@@ -50280,6 +52536,21 @@
      "yellow": 280
     },
     {
+     "amounts": {
+      "agi": 3,
+      "int": 3,
+      "spi": 3,
+      "sta": 3,
+      "str": 3
+     },
+     "effects": [
+      [
+       3,
+       13824,
+       0
+      ]
+     ],
+     "enchant": 928,
      "grey": 305,
      "name": "Enchant Chest - Stats",
      "names": {
@@ -50316,6 +52587,17 @@
      "yellow": 265
     },
     {
+     "amounts": {
+      "weapon": 4
+     },
+     "effects": [
+      [
+       2,
+       0,
+       4
+      ]
+     ],
+     "enchant": 805,
      "grey": 305,
      "name": "Enchant Weapon - Greater Striking",
      "names": {
@@ -50348,6 +52630,14 @@
      "yellow": 265
     },
     {
+     "effects": [
+      [
+       1,
+       13897,
+       0
+      ]
+     ],
+     "enchant": 803,
      "grey": 325,
      "name": "Enchant Weapon - Fiery Weapon",
      "names": {
@@ -50418,6 +52708,22 @@
      "yellow": 285
     },
     {
+     "amounts": {
+      "res_arcane": 5,
+      "res_fire": 5,
+      "res_frost": 5,
+      "res_holy": 5,
+      "res_nature": 5,
+      "res_shadow": 5
+     },
+     "effects": [
+      [
+       3,
+       19992,
+       0
+      ]
+     ],
+     "enchant": 1888,
      "grey": 325,
      "name": "Enchant Cloak - Greater Resistance",
      "names": {
@@ -50467,6 +52773,17 @@
      "yellow": 285
     },
     {
+     "amounts": {
+      "sta": 9
+     },
+     "effects": [
+      [
+       3,
+       19985,
+       0
+      ]
+     ],
+     "enchant": 1886,
      "grey": 325,
      "name": "Enchant Shield - Greater Stamina",
      "names": {
@@ -50611,6 +52928,19 @@
      "yellow": 285
     },
     {
+     "amounts": {
+      "haste": 1,
+      "ranged_haste": 1,
+      "spell_haste": 1
+     },
+     "effects": [
+      [
+       3,
+       13928,
+       0
+      ]
+     ],
+     "enchant": 931,
      "grey": 310,
      "name": "Enchant Gloves - Minor Haste",
      "names": {
@@ -50643,6 +52973,17 @@
      "yellow": 270
     },
     {
+     "amounts": {
+      "spi": 9
+     },
+     "effects": [
+      [
+       3,
+       19986,
+       0
+      ]
+     ],
+     "enchant": 1884,
      "grey": 330,
      "name": "Enchant Bracer - Superior Spirit",
      "names": {
@@ -50676,6 +53017,17 @@
      "yellow": 290
     },
     {
+     "amounts": {
+      "agi": 10
+     },
+     "effects": [
+      [
+       5,
+       3,
+       10
+      ]
+     ],
+     "enchant": 8206,
      "grey": 330,
      "name": "Enchant Gloves - Greater Agility",
      "names": {
@@ -50820,6 +53172,17 @@
      "yellow": 285
     },
     {
+     "amounts": {
+      "spi": 5
+     },
+     "effects": [
+      [
+       3,
+       13368,
+       0
+      ]
+     ],
+     "enchant": 851,
      "grey": 335,
      "name": "Enchant Boots - Spirit",
      "names": {
@@ -50853,6 +53216,17 @@
      "yellow": 295
     },
     {
+     "amounts": {
+      "sta": 10
+     },
+     "effects": [
+      [
+       5,
+       7,
+       10
+      ]
+     ],
+     "enchant": 1892,
      "grey": 335,
      "name": "Enchant Chest - Major Stamina",
      "names": {
@@ -50928,6 +53302,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "speed": 8
+     },
+     "effects": [
+      [
+       3,
+       1328947,
+       0
+      ]
+     ],
+     "enchant": 8737,
      "grey": 300,
      "name": "Enchant Boots - Speed",
      "names": {
@@ -50969,6 +53354,17 @@
      "yellow": 280
     },
     {
+     "amounts": {
+      "spi": 9
+     },
+     "effects": [
+      [
+       3,
+       19986,
+       0
+      ]
+     ],
+     "enchant": 1890,
      "grey": 340,
      "name": "Enchant Shield - Superior Spirit",
      "names": {
@@ -51002,6 +53398,19 @@
      "yellow": 300
     },
     {
+     "effects": [
+      [
+       1,
+       1231124,
+       0
+      ],
+      [
+       3,
+       1231126,
+       0
+      ]
+     ],
+     "enchant": 7940,
      "grey": 310,
      "name": "Enchant Weapon - Grand Crusader",
      "names": {
@@ -51043,6 +53452,14 @@
      "yellow": 305
     },
     {
+     "effects": [
+      [
+       3,
+       1231152,
+       0
+      ]
+     ],
+     "enchant": 7941,
      "grey": 310,
      "name": "Enchant 2H Weapon - Grand Arcanist",
      "names": {
@@ -51084,6 +53501,14 @@
      "yellow": 305
     },
     {
+     "effects": [
+      [
+       3,
+       1231163,
+       0
+      ]
+     ],
+     "enchant": 7942,
      "grey": 310,
      "name": "Enchant Weapon - Grand Sorcerer",
      "names": {
@@ -51125,6 +53550,19 @@
      "yellow": 305
     },
     {
+     "effects": [
+      [
+       1,
+       1232169,
+       0
+      ],
+      [
+       3,
+       1232170,
+       0
+      ]
+     ],
+     "enchant": 7943,
      "grey": 310,
      "name": "Enchant 2H Weapon - Grand Inquisitor",
      "names": {
@@ -51166,6 +53604,17 @@
      "yellow": 305
     },
     {
+     "amounts": {
+      "armor": 70
+     },
+     "effects": [
+      [
+       4,
+       0,
+       70
+      ]
+     ],
+     "enchant": 1889,
      "grey": 345,
      "name": "Enchant Cloak - Superior Defense",
      "names": {
@@ -51195,6 +53644,14 @@
      "yellow": 305
     },
     {
+     "effects": [
+      [
+       1,
+       20005,
+       0
+      ]
+     ],
+     "enchant": 1894,
      "grey": 345,
      "name": "Enchant Weapon - Icy Chill",
      "names": {
@@ -51236,6 +53693,17 @@
      "yellow": 305
     },
     {
+     "amounts": {
+      "str": 25
+     },
+     "effects": [
+      [
+       5,
+       4,
+       25
+      ]
+     ],
+     "enchant": 8215,
      "grey": 300,
      "name": "Enchant 2H Weapon - Strength",
      "names": {},
@@ -51297,6 +53765,17 @@
      "yellow": 305
     },
     {
+     "amounts": {
+      "int": 10
+     },
+     "effects": [
+      [
+       3,
+       19991,
+       0
+      ]
+     ],
+     "enchant": 1893,
      "grey": 350,
      "name": "Enchant Chest - Major Intellect",
      "names": {
@@ -51376,6 +53855,17 @@
      "yellow": 310
     },
     {
+     "amounts": {
+      "str": 15
+     },
+     "effects": [
+      [
+       3,
+       23793,
+       0
+      ]
+     ],
+     "enchant": 2563,
      "grey": 350,
      "name": "Enchant Weapon - Strength",
      "names": {
@@ -51417,6 +53907,17 @@
      "yellow": 310
     },
     {
+     "amounts": {
+      "agi": 15
+     },
+     "effects": [
+      [
+       3,
+       23794,
+       0
+      ]
+     ],
+     "enchant": 2564,
      "grey": 350,
      "name": "Enchant Weapon - Agility",
      "names": {
@@ -51458,6 +53959,17 @@
      "yellow": 310
     },
     {
+     "amounts": {
+      "mp5": 4
+     },
+     "effects": [
+      [
+       3,
+       23795,
+       0
+      ]
+     ],
+     "enchant": 2565,
      "grey": 350,
      "name": "Enchant Bracer - Mana Regeneration",
      "names": {
@@ -51495,6 +54007,17 @@
      "yellow": 310
     },
     {
+     "amounts": {
+      "agi": 25
+     },
+     "effects": [
+      [
+       3,
+       27836,
+       0
+      ]
+     ],
+     "enchant": 2646,
      "grey": 350,
      "name": "Enchant 2H Weapon - Agility",
      "names": {
@@ -51536,6 +54059,14 @@
      "yellow": 310
     },
     {
+     "effects": [
+      [
+       3,
+       1294053,
+       12
+      ]
+     ],
+     "enchant": 8695,
      "grey": 300,
      "name": "Enchant Gloves - Lotus Claw",
      "names": {
@@ -51574,6 +54105,17 @@
      "yellow": 295
     },
     {
+     "amounts": {
+      "str": 9
+     },
+     "effects": [
+      [
+       3,
+       19984,
+       0
+      ]
+     ],
+     "enchant": 1885,
      "grey": 355,
      "name": "Enchant Bracer - Superior Strength",
      "names": {
@@ -51607,6 +54149,17 @@
      "yellow": 315
     },
     {
+     "amounts": {
+      "str": 10
+     },
+     "effects": [
+      [
+       5,
+       4,
+       10
+      ]
+     ],
+     "enchant": 8207,
      "grey": 355,
      "name": "Enchant Gloves - Greater Strength",
      "names": {
@@ -51640,6 +54193,17 @@
      "yellow": 315
     },
     {
+     "amounts": {
+      "agi": 7
+     },
+     "effects": [
+      [
+       3,
+       13823,
+       0
+      ]
+     ],
+     "enchant": 1887,
      "grey": 355,
      "name": "Enchant Boots - Greater Agility",
      "names": {
@@ -51669,6 +54233,17 @@
      "yellow": 315
     },
     {
+     "amounts": {
+      "weapon": 9
+     },
+     "effects": [
+      [
+       2,
+       0,
+       9
+      ]
+     ],
+     "enchant": 1896,
      "grey": 355,
      "name": "Enchant 2H Weapon - Superior Impact",
      "names": {
@@ -51702,6 +54277,14 @@
      "yellow": 315
     },
     {
+     "effects": [
+      [
+       1,
+       20006,
+       0
+      ]
+     ],
+     "enchant": 1899,
      "grey": 355,
      "name": "Enchant Weapon - Unholy Weapon",
      "names": {
@@ -51735,6 +54318,17 @@
      "yellow": 315
     },
     {
+     "amounts": {
+      "agi": 9
+     },
+     "effects": [
+      [
+       5,
+       3,
+       9
+      ]
+     ],
+     "enchant": 7656,
      "grey": 355,
      "name": "Enchant Bracer - Superior Agility",
      "names": {
@@ -52190,6 +54784,17 @@
      "yellow": 315
     },
     {
+     "amounts": {
+      "sta": 9
+     },
+     "effects": [
+      [
+       3,
+       19985,
+       0
+      ]
+     ],
+     "enchant": 1886,
      "grey": 360,
      "name": "Enchant Bracer - Superior Stamina",
      "names": {
@@ -52219,6 +54824,21 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "agi": 4,
+      "int": 4,
+      "spi": 4,
+      "sta": 4,
+      "str": 4
+     },
+     "effects": [
+      [
+       3,
+       19988,
+       0
+      ]
+     ],
+     "enchant": 1891,
      "grey": 360,
      "name": "Enchant Chest - Greater Stats",
      "names": {
@@ -52256,6 +54876,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "weapon": 5
+     },
+     "effects": [
+      [
+       2,
+       0,
+       5
+      ]
+     ],
+     "enchant": 1897,
      "grey": 360,
      "name": "Enchant Weapon - Superior Striking",
      "names": {
@@ -52289,6 +54920,14 @@
      "yellow": 320
     },
     {
+     "effects": [
+      [
+       1,
+       20004,
+       0
+      ]
+     ],
+     "enchant": 1898,
      "grey": 360,
      "name": "Enchant Weapon - Lifestealing",
      "names": {
@@ -52326,6 +54965,19 @@
      "yellow": 320
     },
     {
+     "effects": [
+      [
+       1,
+       20007,
+       0
+      ],
+      [
+       3,
+       458112,
+       0
+      ]
+     ],
+     "enchant": 1900,
      "grey": 360,
      "name": "Enchant Weapon - Crusader",
      "names": {
@@ -52359,6 +55011,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "spi": 9
+     },
+     "effects": [
+      [
+       3,
+       19986,
+       0
+      ]
+     ],
+     "enchant": 1903,
      "grey": 360,
      "name": "Enchant 2H Weapon - Major Spirit",
      "names": {
@@ -52392,6 +55055,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "int": 9
+     },
+     "effects": [
+      [
+       3,
+       19987,
+       0
+      ]
+     ],
+     "enchant": 1904,
      "grey": 360,
      "name": "Enchant 2H Weapon - Major Intellect",
      "names": {
@@ -52425,6 +55099,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 30,
+      "sp": 30
+     },
+     "effects": [
+      [
+       3,
+       22747,
+       0
+      ]
+     ],
+     "enchant": 2504,
      "grey": 360,
      "name": "Enchant Weapon - Spell Power",
      "names": {
@@ -52474,6 +55160,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 55,
+      "sp": 19
+     },
+     "effects": [
+      [
+       3,
+       22748,
+       0
+      ]
+     ],
+     "enchant": 2505,
      "grey": 360,
      "name": "Enchant Weapon - Healing Power",
      "names": {
@@ -52519,6 +55217,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 24,
+      "sp": 8
+     },
+     "effects": [
+      [
+       3,
+       23796,
+       0
+      ]
+     ],
+     "enchant": 2566,
      "grey": 360,
      "name": "Enchant Bracer - Healing Power",
      "names": {
@@ -52560,6 +55270,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "spi": 22
+     },
+     "effects": [
+      [
+       3,
+       23797,
+       0
+      ]
+     ],
+     "enchant": 2567,
      "grey": 360,
      "name": "Enchant Weapon - Mighty Spirit",
      "names": {
@@ -52597,6 +55318,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "int": 22
+     },
+     "effects": [
+      [
+       3,
+       23798,
+       0
+      ]
+     ],
+     "enchant": 2568,
      "grey": 360,
      "name": "Enchant Weapon - Mighty Intellect",
      "names": {
@@ -52634,6 +55366,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "threat": 2
+     },
+     "effects": [
+      [
+       3,
+       25063,
+       0
+      ]
+     ],
+     "enchant": 2613,
      "grey": 360,
      "name": "Enchant Gloves - Threat",
      "names": {
@@ -52671,6 +55414,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_shadow": 20
+     },
+     "effects": [
+      [
+       3,
+       25064,
+       0
+      ]
+     ],
+     "enchant": 2614,
      "grey": 360,
      "name": "Enchant Gloves - Shadow Power",
      "names": {
@@ -52708,6 +55462,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_frost": 20
+     },
+     "effects": [
+      [
+       3,
+       25066,
+       0
+      ]
+     ],
+     "enchant": 2615,
      "grey": 360,
      "name": "Enchant Gloves - Frost Power",
      "names": {
@@ -52745,6 +55510,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_fire": 20
+     },
+     "effects": [
+      [
+       3,
+       25065,
+       0
+      ]
+     ],
+     "enchant": 2616,
      "grey": 360,
      "name": "Enchant Gloves - Fire Power",
      "names": {
@@ -52782,6 +55558,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 35,
+      "sp": 12
+     },
+     "effects": [
+      [
+       3,
+       25067,
+       0
+      ]
+     ],
+     "enchant": 2617,
      "grey": 360,
      "name": "Enchant Gloves - Healing Power",
      "names": {
@@ -52819,6 +55607,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "agi": 15
+     },
+     "effects": [
+      [
+       3,
+       23794,
+       0
+      ]
+     ],
+     "enchant": 2564,
      "grey": 360,
      "name": "Enchant Gloves - Superior Agility",
      "names": {
@@ -52856,6 +55655,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "res_fire": 15
+     },
+     "effects": [
+      [
+       3,
+       25068,
+       0
+      ]
+     ],
+     "enchant": 2619,
      "grey": 360,
      "name": "Enchant Cloak - Greater Fire Resistance",
      "names": {
@@ -52893,6 +55703,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "res_nature": 15
+     },
+     "effects": [
+      [
+       3,
+       25069,
+       0
+      ]
+     ],
+     "enchant": 2620,
      "grey": 360,
      "name": "Enchant Cloak - Greater Nature Resistance",
      "names": {
@@ -52930,6 +55751,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "stealth": 5
+     },
+     "effects": [
+      [
+       3,
+       13840,
+       0
+      ]
+     ],
+     "enchant": 910,
      "grey": 360,
      "name": "Enchant Cloak - Stealth",
      "names": {
@@ -52967,6 +55799,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "threat": -2
+     },
+     "effects": [
+      [
+       3,
+       25070,
+       0
+      ]
+     ],
+     "enchant": 2621,
      "grey": 360,
      "name": "Enchant Cloak - Subtlety",
      "names": {
@@ -53004,6 +55847,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "dodge": 1
+     },
+     "effects": [
+      [
+       3,
+       25071,
+       0
+      ]
+     ],
+     "enchant": 2622,
      "grey": 360,
      "name": "Enchant Cloak - Dodge",
      "names": {
@@ -53041,6 +55895,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 55,
+      "sp": 30
+     },
+     "effects": [
+      [
+       3,
+       463873,
+       0
+      ]
+     ],
+     "enchant": 7603,
      "grey": 360,
      "name": "Enchant Shield - Law of Nature",
      "names": {
@@ -53090,6 +55956,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_holy": 20
+     },
+     "effects": [
+      [
+       5,
+       84,
+       20
+      ]
+     ],
+     "enchant": 7646,
      "grey": 360,
      "name": "Enchant Gloves - Holy Power",
      "names": {
@@ -53131,6 +56008,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_arcane": 20
+     },
+     "effects": [
+      [
+       5,
+       89,
+       20
+      ]
+     ],
+     "enchant": 7647,
      "grey": 360,
      "name": "Enchant Gloves - Arcane Power",
      "names": {
@@ -53168,6 +56056,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "int": 9
+     },
+     "effects": [
+      [
+       5,
+       5,
+       9
+      ]
+     ],
+     "enchant": 7659,
      "grey": 360,
      "name": "Enchant Off-Hand - Superior Intellect",
      "names": {
@@ -53205,6 +56104,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "spi": 12
+     },
+     "effects": [
+      [
+       5,
+       6,
+       12
+      ]
+     ],
+     "enchant": 7660,
      "grey": 360,
      "name": "Enchant Off-Hand - Excellent Spirit",
      "names": {
@@ -53242,6 +56152,23 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "int": 6,
+      "spi": 5
+     },
+     "effects": [
+      [
+       5,
+       5,
+       6
+      ],
+      [
+       5,
+       6,
+       5
+      ]
+     ],
+     "enchant": 7661,
      "grey": 360,
      "name": "Enchant Off-Hand - Wisdom",
      "names": {
@@ -53284,6 +56211,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 65,
+      "sp": 65
+     },
+     "effects": [
+      [
+       5,
+       45,
+       65
+      ]
+     ],
+     "enchant": 7662,
      "grey": 360,
      "name": "Enchant 2H Weapon - Spellblasting",
      "names": {
@@ -53325,6 +56264,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sta": 12
+     },
+     "effects": [
+      [
+       5,
+       7,
+       12
+      ]
+     ],
+     "enchant": 7663,
      "grey": 360,
      "name": "Enchant Shield - Excellent Stamina",
      "names": {
@@ -53362,6 +56312,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "agi": 5
+     },
+     "effects": [
+      [
+       5,
+       3,
+       5
+      ]
+     ],
+     "enchant": 7667,
      "grey": 360,
      "name": "Enchant Cloak - Agility",
      "names": {
@@ -53399,6 +56360,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "crit": 1,
+      "spell_crit": 1
+     },
+     "effects": [
+      [
+       3,
+       1220596,
+       0
+      ]
+     ],
+     "enchant": 7664,
      "grey": 360,
      "name": "Enchant Shield - Critical Strike",
      "names": {
@@ -53436,6 +56409,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 16,
+      "sp": 16
+     },
+     "effects": [
+      [
+       5,
+       45,
+       16
+      ]
+     ],
+     "enchant": 7665,
      "grey": 360,
      "name": "Enchant Bracer - Greater Spellpower",
      "names": {
@@ -53477,6 +56462,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 55,
+      "sp": 55
+     },
+     "effects": [
+      [
+       5,
+       45,
+       55
+      ]
+     ],
+     "enchant": 8211,
      "grey": 360,
      "name": "Enchant 2H Weapon - Mighty Spell Power",
      "names": {},
@@ -53516,6 +56513,23 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 100,
+      "sp": 34
+     },
+     "effects": [
+      [
+       5,
+       41,
+       100
+      ],
+      [
+       5,
+       42,
+       34
+      ]
+     ],
+     "enchant": 8212,
      "grey": 360,
      "name": "Enchant 2H Weapon - Mighty Healing Power",
      "names": {},
@@ -53555,6 +56569,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "str": 15
+     },
+     "effects": [
+      [
+       3,
+       23793,
+       0
+      ]
+     ],
+     "enchant": 2563,
      "grey": 360,
      "name": "Enchant Gloves - Superior Strength",
      "names": {
@@ -53592,6 +56617,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "sp_nature": 20
+     },
+     "effects": [
+      [
+       5,
+       86,
+       20
+      ]
+     ],
+     "enchant": 8213,
      "grey": 360,
      "name": "Enchant Gloves - Natural Power",
      "names": {
@@ -53629,6 +56665,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "int": 9
+     },
+     "effects": [
+      [
+       3,
+       19987,
+       0
+      ]
+     ],
+     "enchant": 1901,
      "grey": 360,
      "name": "Enchant Bracer - Superior Intellect",
      "names": {
@@ -53658,6 +56705,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "defense": 9
+     },
+     "effects": [
+      [
+       5,
+       12,
+       9
+      ]
+     ],
+     "enchant": 8214,
      "grey": 360,
      "name": "Enchant Bracer - Superior Deflection",
      "names": {
@@ -53840,6 +56898,22 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "agi": 4,
+      "int": 4,
+      "res_nature": 15,
+      "spi": 4,
+      "sta": 4,
+      "str": 4
+     },
+     "effects": [
+      [
+       3,
+       1213613,
+       0
+      ]
+     ],
+     "enchant": 7645,
      "grey": 360,
      "name": "Enchant Chest - Living Stats",
      "names": {
@@ -53889,6 +56963,18 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "heal": 12,
+      "sp": 12
+     },
+     "effects": [
+      [
+       5,
+       45,
+       12
+      ]
+     ],
+     "enchant": 7655,
      "grey": 360,
      "name": "Enchant Bracer - Spell Power",
      "names": {
@@ -53937,6 +57023,17 @@
      "yellow": 320
     },
     {
+     "amounts": {
+      "agi": 9
+     },
+     "effects": [
+      [
+       5,
+       3,
+       9
+      ]
+     ],
+     "enchant": 7656,
      "grey": 360,
      "name": "Enchant Bracer - Agility",
      "names": {
@@ -61395,6 +64492,14 @@
      "yellow": 295
     },
     {
+     "effects": [
+      [
+       7,
+       1225951,
+       0
+      ]
+     ],
+     "enchant": 7919,
      "grey": 285,
      "name": "Tinker: Teleport",
      "names": {
@@ -61428,6 +64533,14 @@
      "yellow": 280
     },
     {
+     "effects": [
+      [
+       7,
+       1225982,
+       0
+      ]
+     ],
+     "enchant": 7920,
      "grey": 285,
      "name": "Tinker: Nitro Boosts",
      "names": {
@@ -61461,6 +64574,14 @@
      "yellow": 280
     },
     {
+     "effects": [
+      [
+       7,
+       1226001,
+       0
+      ]
+     ],
+     "enchant": 7921,
      "grey": 285,
      "name": "Tinker: Magnetic Displacement",
      "names": {
