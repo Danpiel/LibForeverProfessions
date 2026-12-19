@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.19.2
+
+- Skill to learn or skill colors changed: 1 recipe.
+- How it's learnt (trainer, price, recipe item) changed: 1 recipe.
+- Recipe items with a source found: 6.
+- Recipe items' sources and chances updated from players' data: 17.
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 232 enchantments, 12320 item references, 33 item sets, 4167 items, 9 professions, 2234 recipes; everything matches.
+
 ## 2026.12.19
 
 - Names, prices and details from the game's tables and players' data updated.
