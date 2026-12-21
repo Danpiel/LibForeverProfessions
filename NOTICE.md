@@ -1,7 +1,8 @@
 # Notice
 
 LibForeverProfessions' data is made from the sources below by dLootTable's build
-(https://github.com/Danpiel/dLootTable, `tools/build_data.py --no-questie --export-professions`) and
+(https://github.com/Danpiel/dLootTable, `tools/build_data.py --no-questie --no-needroll
+--atlasloot tools/atlasloot.json --export-professions`) and
 this repository's `tools/make_data.py`. Each value in it comes from at least one of them.
 
 ## Sources
@@ -57,8 +58,44 @@ this repository's `tools/make_data.py`. Each value in it comes from at least one
       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
       SOFTWARE.
 
+The recipe items the dungeons and raids drop (their bosses, rares, chests, shared and trash loot) come from
+the same records as LibForeverLoot's (https://github.com/Danpiel/LibForeverLoot), made from the sources above
+and these:
+
+- **OpenMap**'s dungeon floors (https://github.com/Danpiel/openmap), for which wing a boss is in.
+  MIT licence, copyright (c) 2026 OpenMap contributors (the same terms as above).
+- **AtlasLoot Forever** (AtlasLoot Classic for WoW: Forever, by Sliccer;
+  https://www.curseforge.com/wow/addons/atlasloot-forever), its dungeon and raid loot lists
+  (`AtlasLootClassic_DungeonsAndRaids`, as dLootTable's `tools/read_atlasloot.py` reads them into
+  its `tools/atlasloot.json`): which items each boss, rare, named creature and the trash of each
+  dungeon and raid drop. Only those facts are used (an item ID under a creature; no code, text,
+  layout or drop rates), and only to fill gaps: an item none of the other sources puts in that
+  dungeon is added without a chance, one they place on another boss stays there, and the items of a
+  list AtlasLoot gives no boss for go to the raid's Shared loot, unless the other sources put them
+  on a boss. AtlasLoot Forever is licensed under the GNU General Public License, version 2; it is
+  credited here, and its facts come out if its author asks (dLootTable's build without
+  `--atlasloot`).
+- **A few facts checked by hand** (18 December 2026), where the sources above leave a gap. Only
+  those facts are used (an item ID under a boss or a creature; no counts, rates, code, text or
+  layout), so they add no terms to this data. They are credited here and come out if their authors
+  ask (dLootTable's `tools/build_data.py`: `RAID_DROPS`, `OBSERVED_RECIPES`).
+  - Which items the bosses of Hyjal Summit, the Barrow Deeps and Onyxia's Lair drop: Method's raid
+    loot tables
+    (https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair),
+    Umbral Market's guides (https://umbralmarket.com/forever/guides/barrow-deeps/umbrinoth and
+    https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa: Ravus and Darlissa are
+    one encounter, 3485) and Forever Discoveries
+    (https://www.curseforge.com/wow/addons/forever-discoveries). Onyxia's quest drop: Zockify
+    (https://www.zockify.com/forever/raids/onyxias-lair/) and WoW Forever KB
+    (https://github.com/gBlaku/wow-forever-kb). No Classic rates.
+  - That creature 3670 drops recipe 252792 and creature 10082 drops recipe 254038, each seen on two
+    or more corpses: Forever Drop Tables contributors (https://github.com/valcheffnet/DropTables)
+    and Everloot contributors (https://everloot.app; its reports are part of Forever Drop Tables'
+    data and are counted once). Their data is licensed under CC BY-SA 4.0
+    (https://creativecommons.org/licenses/by-sa/4.0/); only these two facts are taken from it.
+
 ## Not used
 
 - Private-server emulators' databases and what is made from them: CMaNGOS, VMaNGOS, TrinityCore
   (ForeverTDB), and so pfQuest's database and forever-db, which carry their values.
-- Wowhead, its copies and other fan sites; QuestieDB's traces (no licence).
+- Wowhead and its copies, and anything from fan sites but the few facts above; QuestieDB's traces (no licence).

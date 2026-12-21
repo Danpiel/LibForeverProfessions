@@ -8,17 +8,18 @@ three times a day by CI as the game and its players' data change.
 
 - **What's in it:** the nine professions with recipes (Alchemy, Blacksmithing, Enchanting,
   Engineering, Leatherworking, Mining, Tailoring, Cooking, First Aid), about 2200 recipes with WoW
-  Forever's own, their reagents, trainers' prices, the items that teach them and where about 1000 of
-  those come from; the reagents' vendor prices; for every enchantment, from an enchanting recipe or
+  Forever's own, their reagents, trainers' prices, the items that teach them and where about 1100 of
+  those come from, dungeon and raid bosses included; the reagents' vendor prices; for every enchantment, from an enchanting recipe or
   an item (armor kits, scopes, shield spikes, arcanums...), the enchant ID item links carry and what
   it gives, with amounts; the professions' names in all eleven of the game's languages (the
   recipes' come from the game itself).
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
   (what players saw trainers teach and vendors sell, and what dropped), Chain Reaction's players
   (trainers, vendors and recipes as the game showed them, recorded in game and gathered at
-  cr.danpiel.net) and AllTheThings (vendors and
-  quests). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead, other
-  sites or QuestieDB: see [NOTICE.md](NOTICE.md).
+  cr.danpiel.net), AllTheThings (vendors, quests and which boss drops what) and, where those have
+  nothing of an instance's loot, AtlasLoot Forever's loot lists and a few hand-checked facts (the facts
+  only, credited). No data from private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or
+  QuestieDB: see [NOTICE.md](NOTICE.md).
 - **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day
   (13:07, 21:07 and 5:07 UTC) and releases a new version when anything changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a second one that day).
@@ -112,6 +113,7 @@ end
 | `LFP:GetRecipeColor(recipe, skill)` | `"red"` (too low to learn it), `"orange"`, `"yellow"`, `"green"` or `"grey"` for a crafter of that skill; nil where not known |
 | `LFP:IterateReagents(recipe)` | iterator: `itemID, count` |
 | `LFP:GetRecipeSources(recipe)` | where it's learnt, a record each (a new table; below) |
+| `LFP:GetInstanceName(instance)` | a source's dungeon or raid, its name in the game's language |
 | `LFP:GetVendorPrice(itemID)` | what vendors ask for a reagent, in copper, or nil |
 | `LFP:GetNPC(npcID)` | name, uiMap, x, y: a creature the data names (a trainer, vendor, one that drops a recipe) |
 | `LFP:GetQuest(questID)` | a quest that rewards a recipe item: `{ title, level, side, giver }` |
@@ -174,14 +176,23 @@ use it), `effects`, `amounts`.
 - `{ kind = "auto" }`: learnt with the profession;
 - and where its recipe item (`recipeItem`, on each of these) comes from: `{ kind = "vendor", npc,
   name, place }`, `{ kind = "quest", quest, name, side, giver }`, `{ kind = "drop", npc, name, place,
-  chance }`, `{ kind = "object", object, name, place, chance }` (a chest), `{ kind = "world", count }`
-  (more creatures drop it than are listed: how many in all).
+  instance, chance }` (a creature: out in the world, or a dungeon's or raid's boss, rare or trash),
+  `{ kind = "object", object, name, place, instance, chance }` (a chest), `{ kind = "world", count }`
+  (more creatures drop it than are listed: how many in all), `{ kind = "instance", instance, loot }` (a
+  dungeon or raid: `loot` is `"shared"`, its bosses share it, or `"trash"`, its other creatures drop it).
+
+The drops and chests with a chance come first, the surest first (by how sure a high chance is: one drop
+in one kill isn't 100%). `instance` is a record of the library's, `{ key, map, lfg, name }`: the
+instance map ID, a wing's GroupFinderActivity ID, the English name (`LFP:GetInstanceName(instance)`: in
+the game's language); nil out in the open world. The instances' loot is as LibForeverLoot has it, which
+also has the chances of what bosses share and trash drops.
 
 `chance` is the percent of loot windows that had the item, as players saw it in WoW Forever (EG
-Link), nil where not known. `place` is `{ uiMap, x, y }` (x, y 0..1), nil in an instance or where not
+Link, Chain Reaction's players), nil where not known: fewer than 10 windows looked at. `place` is `{ uiMap, x, y }` (x, y 0..1), nil in an instance or where not
 known; `name` is English, nil for the few vendors no player's game cache named (ask the game). The
 raw lists are `LFP.sources[recipeItem]`: `{ "v", npc }`, `{ "q", quest }`, `{ "d", npc, chance }`,
-`{ "o", object, chance }`, `{ "w", count }` (chance 0 where not known).
+`{ "o", object, chance }`, `{ "w", count }` (chance 0 where not known), and
+`LFP.recipeInstances[recipeItem]`: `{ instance key, "shared" or "trash" }`.
 
 ## The data
 
@@ -191,7 +202,8 @@ without QuestieDB's traces and the emulators' data:
 
 ```
 python3 tools/read_hotfixes.py --raidbots              # in dLootTable: the server's newest hotfixes
-python3 tools/build_data.py --cache cache --no-questie --no-needroll --export-professions professions.json
+python3 tools/build_data.py --cache cache --no-questie --no-needroll \
+    --atlasloot tools/atlasloot.json --export-professions professions.json
 python3 tools/make_data.py professions.json            # here
 lua5.1 tests/run.lua enUS
 ```

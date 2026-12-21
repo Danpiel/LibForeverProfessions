@@ -132,6 +132,32 @@ for item, list in pairs(LFP.sources) do
 	end
 end
 Check(sourced >= 800, "recipe items with a known source: " .. sourced)
+-- the dungeons' and raids' loot: what their bosses share, what their other creatures drop
+local common = 0
+for item, list in pairs(LFP.recipeInstances) do
+	common = common + 1
+	Check(LFP:GetRecipeTaughtBy(item) ~= nil, "an instance's loot that teaches a recipe: " .. item)
+	for _, s in ipairs(list) do
+		Check(LFP.instances[s[1]] ~= nil and (s[2] == "shared" or s[2] == "trash"), "the instance, and whose loot: " .. item)
+	end
+end
+Check(common >= 40, "recipe items the instances' bosses share or their trash drops: " .. common)
+for key, inst in pairs(LFP.instances) do
+	Check(inst.key == key and type(inst.map) == "number" and type(inst.name) == "string", "an instance's map and name: " .. key)
+end
+for id, rec in pairs(LFP.npcs) do
+	Check(not rec.instance or LFP.instances[rec.instance] and not rec[2], "a creature inside an instance: no place outside: " .. id)
+end
+-- the drops: those with a chance before those without
+for item, list in pairs(LFP.sources) do
+	local unknown = false
+	for _, s in ipairs(list) do
+		if s[1] == "d" or s[1] == "o" then
+			Check(not (unknown and s[3] > 0), "a chance known before one that isn't: " .. item)
+			unknown = unknown or s[3] == 0
+		end
+	end
+end
 Check(unnamed <= creatures * 0.03, ("creatures with no name: %d of %d"):format(unnamed, creatures))
 
 -- looking things up
@@ -267,6 +293,21 @@ for _, s in ipairs(LFP:GetRecipeSources(LFP:GetRecipeTaughtBy(drop[1]))) do
 	end
 end
 Check(dropSource and dropSource.chance == drop[2][3], "a drop and its chance")
+-- a creature inside an instance drops one, and an instance's common loot, each with its instance
+local inside, commonLoot
+for _, p in ipairs(professions) do
+	for _, r in ipairs(p.recipes) do
+		for _, s in ipairs(LFP:GetRecipeSources(r)) do
+			inside = inside or s.kind == "drop" and s.instance and s
+			commonLoot = commonLoot or s.kind == "instance" and s
+		end
+	end
+end
+Check(inside and inside.name and not inside.place and type(inside.instance.map) == "number", "a creature inside an instance drops one")
+Check(commonLoot and commonLoot.instance.name and commonLoot.recipeItem and (commonLoot.loot == "shared" or commonLoot.loot == "trash"), "an instance's common loot")
+local rfc = LFP.instances["389:798"] or LFP.instances["36:799"]
+Check(not rfc or LFP:GetInstanceName(rfc) == (LFP.names.instance and LFP.names.instance[rfc.key] or rfc.name), "an instance's name")
+Check(LFP:GetInstanceName({ key = "0", name = "Nowhere" }) == "Nowhere", "an instance the game doesn't name: English")
 Check(LFP:GetVendorPrice(3371) and LFP:GetVendorPrice(3371) > 0 and LFP:GetVendorPrice(1) == nil, "a reagent's vendor price")
 local name, uiMap, x = LFP:GetNPC(340)
 Check(name == "Kendor Kabonka" and uiMap == 1453 and x > 0, "a creature's name and place")

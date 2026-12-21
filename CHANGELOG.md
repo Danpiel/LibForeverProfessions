@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Recipes that dungeons and raids drop: `GetRecipeSources` lists their bosses, rares and chests among the drops, each with its `instance`, and what an instance's bosses share or its trash drops as `kind = "instance"`. `GetInstanceName` gives an instance's name in the game's language.
+- Drops are listed the surest first: one drop in one kill no longer comes before one seen many times. A chance from fewer than 10 loot windows is not given (nil).
+
 ## 2026.12.25
 
 - Recipe items with a source found: 1.

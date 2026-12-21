@@ -12,8 +12,8 @@ https://github.com/Danpiel/LibForeverProfessions - MIT licence; where the data c
 	end
 
 The data files (Data/*.lua) are rebuilt three times a day by the repository's CI from the game's own tables,
-EG Link (trainers, vendors and drops players saw) and AllTheThings; a release is made when they
-change. README.md documents every function and the records they return. The records are the
+EG Link and Chain Reaction's players (trainers, vendors and drops they saw), AllTheThings and AtlasLoot
+Forever's loot lists; a release is made when they change. README.md documents every function and the records they return. The records are the
 library's own tables: read them, don't change them.
 ]]
 
@@ -33,9 +33,11 @@ lib.loading = true
 lib.professions = {}
 lib.enchantItems = {}
 lib.sources = {}
+lib.recipeInstances = {}
 lib.vendorPrices = {}
 lib.npcs = {}
 lib.objects = {}
+lib.instances = {}
 lib.quests = {}
 lib.sets = {}
 lib.names = {}
@@ -234,7 +236,7 @@ end
 local function Who(kind, id)
 	local rec = (kind == "object" and lib.objects or lib.npcs)[id]
 	if rec then
-		return rec[1], rec[2] and { uiMap = rec[2], x = rec[3], y = rec[4] } or nil
+		return rec[1], rec[2] and { uiMap = rec[2], x = rec[3], y = rec[4] } or nil, rec.instance and lib.instances[rec.instance]
 	end
 	return nil
 end
@@ -245,9 +247,14 @@ end
 --- and where its recipe item (recipeItem) comes from:
 ---   { kind = "vendor", npc, name, place } sold by a vendor;
 ---   { kind = "quest", quest, name (its title), side (1 Alliance, 2 Horde), giver (npc or object) };
----   { kind = "drop", npc, name, place, chance }, { kind = "object", object, name, place, chance }
----     (chance: percent of loot windows players saw it in, nil where not known);
----   { kind = "world", count } more creatures drop it than are listed: count in all.
+---   { kind = "drop", npc, name, place, instance, chance }, { kind = "object", object, name, place, instance,
+---     chance }: a creature (a dungeon's or raid's boss too) or a chest (chance: percent of loot windows players
+---     saw it in, nil where not known: fewer than 10 looked at), those with a chance first, the surest first;
+---   { kind = "world", count } more creatures drop it than are listed: count in all;
+---   { kind = "instance", instance, loot } a dungeon or raid: loot "shared" (its bosses share it) or "trash"
+---     (its other creatures drop it).
+--- instance is a record of the library's: { key, map (instance map ID), lfg (a GroupFinderActivity ID), name
+--- (English; LFP:GetInstanceName(instance) in the game's language) }, nil out in the open world.
 --- name and place (a uiMap, x, y 0..1) are nil where not known (in an instance, say).
 --- @param recipe table
 --- @return table[] sources (a new table)
@@ -269,10 +276,10 @@ function lib:GetRecipeSources(recipe)
 			rec.name, rec.place = Who("npc", id)
 		elseif kind == "d" then
 			rec = { kind = "drop", npc = id, chance = s[3] and s[3] > 0 and s[3] or nil }
-			rec.name, rec.place = Who("npc", id)
+			rec.name, rec.place, rec.instance = Who("npc", id)
 		elseif kind == "o" then
 			rec = { kind = "object", object = id, chance = s[3] and s[3] > 0 and s[3] or nil }
-			rec.name, rec.place = Who("object", id)
+			rec.name, rec.place, rec.instance = Who("object", id)
 		elseif kind == "q" then
 			local q = lib.quests[id]
 			rec = { kind = "quest", quest = id, name = q and q.title, side = q and q.side }
@@ -287,7 +294,17 @@ function lib:GetRecipeSources(recipe)
 			out[#out + 1] = rec
 		end
 	end
+	for _, s in ipairs(item and lib.recipeInstances[item] or EMPTY) do
+		out[#out + 1] = { kind = "instance", instance = lib.instances[s[1]], loot = s[2], recipeItem = item }
+	end
 	return out
+end
+
+--- A dungeon's or raid's name in the game's language (a source's instance); English where the game has no other.
+--- @param instance table
+--- @return string
+function lib:GetInstanceName(instance)
+	return lib.names.instance and lib.names.instance[instance.key] or instance.name
 end
 
 --- An item that puts an enchantment on when used (an armor kit, a scope, a shield spike, an arcanum...):

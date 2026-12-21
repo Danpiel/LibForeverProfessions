@@ -3,7 +3,8 @@
 # builds LibForeverProfessions' data afresh with dLootTable's build (github.com/Danpiel/dLootTable,
 # its tools/) from the newest WoW Forever client build wago.tools has, the newest hotfix cache
 # raidbots has verified for it, EG Link, Chain Reaction's players' game data (cr.danpiel.net's
-# export, which dLootTable's tools/fetch_sources.sh fetches) and AllTheThings, without QuestieDB's traces (no licence)
+# export, which dLootTable's tools/fetch_sources.sh fetches), AllTheThings and, for the dungeons'
+# and raids' loot, AtlasLoot Forever's loot lists, without QuestieDB's traces (no licence)
 # and without the private-server emulators' data. When the data changed, it commits it as the
 # next version (tools/bump.sh: the date), tags it and starts the release on that tag (release.yml).
 #
@@ -62,8 +63,8 @@ jobs:
 
       - name: Check that the build can export the professions
         run: |
-          if ! grep -q -- '--export-professions' dlt/tools/build_data.py || ! grep -q -- '"enchant_items"' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ]; then
-            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --export-professions with the enchantments, --raidbots or tools/verify_export.py: push dLootTable's tools first"
+          if ! grep -q -- '--export-professions' dlt/tools/build_data.py || ! grep -q -- '"recipe_instances"' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ]; then
+            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --export-professions with the instances' loot, --raidbots or tools/verify_export.py: push dLootTable's tools first"
             exit 1
           fi
 
@@ -83,6 +84,14 @@ jobs:
             db2-${{ steps.build.outputs.build }}-
             db2-
 
+      # (a site that doesn't answer: the build then takes the guild's data as it last was, not none)
+      - name: Keep Chain Reaction's players' data between runs
+        uses: actions/cache@v4
+        with:
+          path: dlt/cache/crdata
+          key: crdata-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: crdata-
+
       - name: Fetch the sources
         env:
           GH_TOKEN: ${{ github.token }}
@@ -96,7 +105,7 @@ jobs:
       - name: Build the data
         run: |
           python3 dlt/tools/build_data.py --cache dlt/cache --build "${{ steps.build.outputs.build }}" \
-            --no-emulators --no-questie --no-needroll --export-professions "$RUNNER_TEMP/professions.json"
+            --no-emulators --no-questie --no-needroll --atlasloot dlt/tools/atlasloot.json --export-professions "$RUNNER_TEMP/professions.json"
           python3 tools/make_data.py "$RUNNER_TEMP/professions.json" --notes "$RUNNER_TEMP/changes.md" \
             ${{ inputs.allow_loss && '--allow-loss' || '' }}
           # (the cache keeps only this build's tables of WoW Forever's client)

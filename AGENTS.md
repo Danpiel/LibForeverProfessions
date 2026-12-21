@@ -18,13 +18,13 @@ own.
   (`## Interface: 16001`, Lua 5.1): `local LFP = LibStub("LibForeverProfessions-1.0")`.
 - WoW Forever's nine professions with recipes and about 2200 recipes, WoW Forever's own among them:
   reagents, what each makes, the skill to learn it and at which it turns yellow, green and grey,
-  trainers and their prices, the items that teach recipes and where about 1000 of those come from
-  (vendors, quests, drops with chances), the reagents' vendor prices. Every enchantment, from an
+  trainers and their prices, the items that teach recipes and where about 1100 of those come from
+  (vendors, quests, dungeon and raid bosses and other drops, with chances), the reagents' vendor prices. Every enchantment, from an
   enchanting recipe or an item (armor kits, scopes, shield spikes, arcanums...): its enchant ID, as
   item links carry it, and what it gives, with amounts. Names in all eleven game languages.
 - Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
-  Chain Reaction's players' own observations (cr.danpiel.net's game data export) and
-  AllTheThings; a new version comes out only when the data changed. Versions are dates
+  Chain Reaction's players' own observations (cr.danpiel.net's game data export),
+  AllTheThings and AtlasLoot Forever's loot lists; a new version comes out only when the data changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a later one that day): `LFP.version`; `LFP.build` is the client
   build the data was made from. When several addons carry copies, the newest loaded wins.
 - Each release is checked first against WoW Forever's own data (the client build's tables and the
@@ -54,9 +54,10 @@ own.
   `{ build, professions: [ { id, name, names, icon, trainers, recipes: [ { spell, name, names, skill,
   yellow, grey, item, made, slot, recipe_item, trainer, auto, reagents, stats, stats_main, set,
   bag_slots, enchant, effects, amounts } ] } ], recipe_items: { item: [ ["v", npc] | ["q", quest] |
-  ["d", npc, chance] | ["o", object, chance] | ["w", count] ] }, enchant_items: { item: { spell,
+  ["d", npc, chance] | ["o", object, chance] | ["w", count] ] }, recipe_instances: { item: [ [instance,
+  "shared" | "trash"] ] }, instances: { instance: { map, lfg, name, names } }, enchant_items: { item: { spell,
   enchant, slots, level, effects, amounts } }, vendor_prices: { item: copper }, items: { id: { name,
-  quality } }, npcs, objects: { id: { name, place } }, quests, sets }`. `names` are by locale where
+  quality } }, npcs, objects: { id: { name, place, instance } }, quests, sets }`. `names` are by locale where
   they differ from English. The other fields mean what the Lua records' do ([README.md](README.md),
   "Functions").
 
@@ -69,7 +70,8 @@ own.
   `GetRecipeTaughtBy(itemID)`, `GetRecipesUsingReagent(itemID)`, `GetRecipesByName(name
   [, skillLineID])`, `GetRecipeName(recipe)`, `IterateReagents(recipe)`.
 - Skill: `GetSkillColors(recipe)`, `GetRecipeColor(recipe, skill)`.
-- Where a recipe is learnt: `GetRecipeSources(recipe)`; `GetNPC(npcID)`, `GetQuest(questID)`.
+- Where a recipe is learnt: `GetRecipeSources(recipe)`; `GetNPC(npcID)`, `GetQuest(questID)`,
+  `GetInstanceName(instance)`.
 - Prices and sets: `GetVendorPrice(itemID)`, `GetSetName(setID)`.
 - Enchantments: a recipe's `enchant`, `effects`, `amounts`; `GetItemEnchant(itemID)` for the items
   that put one on.
@@ -82,7 +84,7 @@ own.
 - Colors: orange from `skill`, yellow from `yellow`, green half way to `grey`, grey from `grey`
   (nil where not known). A trainer's `trainer` price is in copper, 0 where nobody saw it.
 - `chance` is the percent of loot windows that had the item, as players saw it in WoW Forever (EG
-  Link); nil (0 in the raw lists) where not known. `place` is `{ uiMap, x, y }` (x, y 0..1), nil in
+  Link, Chain Reaction's players); nil (0 in the raw lists) where not known, from fewer than 10 windows too. `place` is `{ uiMap, x, y }` (x, y 0..1), nil in
   an instance or where not known.
 - `enchant` is the SpellItemEnchantment ID: an item link's second field once the enchantment is on
   (`item:<id>:<enchant>:...`). `amounts` are what it gives (`{ str = 9 }`, `{ sp = 30, heal = 30 }`;

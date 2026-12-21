@@ -6,9 +6,10 @@
 #   - Data/Professions.lua: the professions and their recipes (lib.professions), and the items that
 #     put an enchantment on (lib.enchantItems);
 #   - Data/Sources.lua: where the recipe items come from, the reagents' vendor prices, and the
-#     creatures, objects, quests and item sets those name (lib.sources, lib.vendorPrices, lib.npcs,
-#     lib.objects, lib.quests, lib.sets);
-#   - Data/Names.lua: the professions' names in each of the game's languages (lib.names).
+#     creatures, objects, instances, quests and item sets those name (lib.sources,
+#     lib.recipeInstances, lib.vendorPrices, lib.npcs, lib.objects, lib.instances, lib.quests,
+#     lib.sets);
+#   - Data/Names.lua: the professions' and instances' names in each of the game's languages (lib.names).
 # Compared with the dataset that was there, it writes what changed as Markdown (--notes) for the
 # changelog, and stops (exit 3) when a profession or many recipes went missing: sources that failed,
 # rather than the game, take those away, so that is looked at before anything is released.
@@ -27,6 +28,7 @@ LOCALES = ["deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN
 # (a recipe lost from the last data, of all of them: more than this and nothing is written)
 MAX_LOST = 0.1
 SOURCE_KINDS = ("v", "q", "d", "o", "w")
+INSTANCE_LOOT = ("shared", "trash")
 # the export's recipe fields -> the library's, in the order the Lua writes them
 FIELDS = [("spell", "spell"), ("name", "name"), ("skill", "skill"), ("yellow", "yellow"), ("grey", "grey"),
           ("item", "item"), ("made", "made"), ("slot", "slot"), ("recipe_item", "recipeItem"),
@@ -137,6 +139,18 @@ def clean(data):
             if s[0] not in SOURCE_KINDS or not is_id(s[1]) or (len(s) > 2 and not 0 <= s[2] <= 100):
                 raise SystemExit("recipe item %s: a source that isn't one: %r" % (item, s))
         sources[item] = rows
+    instances = data.get("instances", {})
+    for key, w in instances.items():
+        if not is_id(w.get("map")) or not isinstance(w.get("name"), str) or "lfg" in w and not is_id(w["lfg"]):
+            raise SystemExit("instance %s: no map or name: %r" % (key, w))
+    for item, rows in data.get("recipe_instances", {}).items():
+        for s in rows:
+            if len(s) != 2 or s[0] not in instances or s[1] not in INSTANCE_LOOT:
+                raise SystemExit("recipe item %s: an instance's loot that isn't: %r" % (item, s))
+    for k in ("npcs", "objects"):
+        for i, rec in data.get(k, {}).items():
+            if "instance" in rec and rec["instance"] not in instances:
+                raise SystemExit("%s %s: in an instance the data doesn't name: %r" % (k, i, rec))
     enchant_items = {}
     for item, e in data.get("enchant_items", {}).items():
         where = "enchantment item %s" % item
@@ -167,13 +181,19 @@ def recipes_of(data):
     return {(p["id"], r["spell"]): r for p in data["professions"] for r in p["recipes"]}
 
 
+def sourced(data):
+    """{ recipe item: all that's known of where it comes from }"""
+    a, b = data["recipe_items"], data.get("recipe_instances", {})
+    return {i: (a.get(i), b.get(i)) for i in a.keys() | b.keys()}
+
+
 def changes(old, new):
     """(Markdown lines of what changed, recipes lost, recipes before)"""
     if old is None:
         n_rec = sum(len(p["recipes"]) for p in new["professions"])
         return ["- First data: %s, %s, %s with a known source (client build %s)." % (
             n_of(len(new["professions"]), "profession"), n_of(n_rec, "recipe"),
-            n_of(len(new["recipe_items"]), "recipe item"), new["build"])], [], 0
+            n_of(len(sourced(new)), "recipe item"), new["build"])], [], 0
     lines = []
     if old["build"] != new["build"]:
         lines.append("- Client build %s (was %s)." % (new["build"], old["build"]))
@@ -224,7 +244,7 @@ def changes(old, new):
     changed = sum(1 for i in ea.keys() & eb.keys() if ea[i] != eb[i])
     if changed:
         lines.append("- Items that put an enchantment on, what they give or go on changed: %d." % changed)
-    sa, sb = new["recipe_items"], old["recipe_items"]
+    sa, sb = sourced(new), sourced(old)
     found = [i for i in sa if i not in sb]
     moved = sum(1 for i in sa.keys() & sb.keys() if sa[i] != sb[i])
     if found:
@@ -273,9 +293,9 @@ def write_professions(data, path):
 
 def write_sources(data, path):
     lines = [HEADER.format(what="Where the recipe items come from, what vendors ask for the reagents, and the "
-                                "creatures, objects, quests and item sets those name (lib.sources, "
-                                "lib.vendorPrices, lib.npcs, lib.objects, lib.quests, lib.sets; README.md "
-                                "describes them).",
+                                "creatures, objects, instances, quests and item sets those name (lib.sources, "
+                                "lib.recipeInstances, lib.vendorPrices, lib.npcs, lib.objects, lib.instances, "
+                                "lib.quests, lib.sets; README.md describes them).",
                            build=data["build"])]
 
     def table(name, rows, value):
@@ -285,9 +305,23 @@ def write_sources(data, path):
         lines.append("}")
 
     table("sources", data["recipe_items"], lambda rows: "{ " + ", ".join(lua_value(s) for s in rows) + " }")
+    table("recipeInstances", data.get("recipe_instances", {}), lua_value)
     table("vendorPrices", data.get("vendor_prices", {}), lua_value)
-    for name, key in (("npcs", "npcs"), ("objects", "objects")):
-        table(name, data.get(key, {}), lambda rec: lua_value([rec["name"]] + (rec.get("place") or [])))
+
+    def who(rec):
+        parts = [lua_value(x) for x in [rec["name"]] + (rec.get("place") or [])]
+        if rec.get("instance"):
+            parts.append("instance = %s" % lua_string(rec["instance"]))
+        return "{ " + ", ".join(parts) + " }"
+
+    for name in ("npcs", "objects"):
+        table(name, data.get(name, {}), who)
+    lines.append("lib.instances = {")
+    for key, w in sorted(data.get("instances", {}).items(), key=lambda kv: (kv[1]["map"], kv[1].get("lfg", 0))):
+        parts = [(k, w.get(k)) for k in ("map", "lfg", "name")]
+        lines.append("\t[%s] = { key = %s, %s }," % (lua_string(key), lua_string(key), ", ".join(
+            "%s = %s" % (k, lua_value(v)) for k, v in parts if v is not None)))
+    lines.append("}")
 
     def quest(q):
         parts = [("title", q["title"]), ("level", q.get("level")), ("side", q.get("side")), ("giver", q.get("giver"))]
@@ -300,8 +334,8 @@ def write_sources(data, path):
 
 
 def write_names(data, path):
-    lines = [HEADER.format(what="The professions' names in the game's languages, the client's own (its SkillLine "
-                                "table), where they differ from English (lib.names). The recipes' names come "
+    lines = [HEADER.format(what="The professions' and instances' names in the game's languages, the client's own (its "
+                                "SkillLine, GroupFinderActivity and Map tables), where they differ from English (lib.names). The recipes' names come "
                                 "from the game itself (LFP:GetRecipeName).",
                            build=data["build"]),
              "local names = {"]
@@ -312,6 +346,12 @@ def write_names(data, path):
             n = (p.get("names") or {}).get(loc)
             if n:
                 lines.append("\t\t\t[%d] = %s," % (p["id"], lua_string(n)))
+        lines.append("\t\t},")
+        lines.append("\t\tinstance = {")
+        for key, w in sorted(data.get("instances", {}).items(), key=lambda kv: (kv[1]["map"], kv[1].get("lfg", 0))):
+            n = (w.get("names") or {}).get(loc)
+            if n:
+                lines.append("\t\t\t[%s] = %s," % (lua_string(key), lua_string(n)))
         lines.append("\t\t},")
         lines.append("\t},")
     lines.append("}")
@@ -355,7 +395,7 @@ def main():
             f.write("\n".join(lines) + "\n" if lines else "")
     print("LibForeverProfessions data: %s, %s, %s with a source (client build %s)" % (
         n_of(len(new["professions"]), "profession"), n_of(sum(len(p["recipes"]) for p in new["professions"]), "recipe"),
-        n_of(len(new["recipe_items"]), "recipe item"), new["build"]))
+        n_of(len(sourced(new)), "recipe item"), new["build"]))
     for line in lines:
         print(line)
 
