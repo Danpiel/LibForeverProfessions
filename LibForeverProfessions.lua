@@ -17,14 +17,14 @@ change. README.md documents every function and the records they return. The reco
 library's own tables: read them, don't change them.
 ]]
 
-local MAJOR, MINOR = "LibForeverProfessions-1.0", 2026122101
+local MAJOR, MINOR = "LibForeverProfessions-1.0", 2026122102
 assert(LibStub, MAJOR .. " needs LibStub")
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then
 	return
 end
 
-lib.version = "2026.12.21"
+lib.version = "2026.12.21.2"
 
 -- The data files lib.xml loads after this one fill these tables, but only while this copy is
 -- loading, which Loaded.lua ends: an older copy, or the same one, embedded in another addon and
