@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.22.2
+
+- Recipe items' sources and chances updated from players' data: 4.
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 232 enchantments, 36 instances, 12395 item references, 33 item sets, 4167 items, 9 professions, 2234 recipes; everything matches.
+
 ## 2026.12.22
 
 - Recipe items with a source found: 46.
