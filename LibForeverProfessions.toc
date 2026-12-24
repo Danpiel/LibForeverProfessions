@@ -12,7 +12,7 @@
 ## Notes-zhCN: 为其他插件提供 WoW Forever 的专业技能与配方：材料、技能颜色和学习地点
 ## Notes-zhTW: 為其他插件提供 WoW Forever 的專業技能與配方：材料、技能顏色和學習地點
 ## Author: Danpiel
-## Version: 2026.12.23.2
+## Version: 2026.12.24
 ## X-License: MIT
 ## X-Category: Library
 ## X-Website: https://github.com/Danpiel/LibForeverProfessions
