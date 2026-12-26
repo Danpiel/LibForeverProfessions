@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.26.2
+
+- Recipe items' sources and chances updated from players' data: 1.
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 232 enchantments, 36 instances, 12486 item references, 33 item sets, 4167 items, 9 professions, 2234 recipes; everything matches.
+
 ## 2026.12.26
 
 - Recipes that dungeons and raids drop: `GetRecipeSources` lists their bosses, rares and chests among the drops, each with its `instance`, and what an instance's bosses share or its trash drops as `kind = "instance"`. `GetInstanceName` gives an instance's name in the game's language.
