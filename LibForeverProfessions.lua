@@ -17,14 +17,14 @@ Forever's loot lists; a release is made when they change. README.md documents ev
 library's own tables: read them, don't change them.
 ]]
 
-local MAJOR, MINOR = "LibForeverProfessions-1.0", 2026122501
+local MAJOR, MINOR = "LibForeverProfessions-1.0", 2026122601
 assert(LibStub, MAJOR .. " needs LibStub")
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then
 	return
 end
 
-lib.version = "2026.12.25"
+lib.version = "2026.12.26"
 
 -- The data files lib.xml loads after this one fill these tables, but only while this copy is
 -- loading, which Loaded.lua ends: an older copy, or the same one, embedded in another addon and
