@@ -11,7 +11,7 @@ end
 lib.build = "1.60.1.71619"
 lib.professions = {
 	{ -- Alchemy
-		id = 171, name = "Alchemy", icon = 136240, trainers = { 1386, 2132, 2391, 3184, 3347, 3603, 4160, 4609, 4611, 5499, 5500, 11042, 11044, 11046, 11047, 253004, 257005, 257019, 259585 },
+		id = 171, name = "Alchemy", icon = 136240, trainers = { 1386, 1470, 2132, 2391, 3184, 3347, 3603, 4160, 4609, 4611, 5499, 5500, 11042, 11044, 11046, 11047, 253004, 257005, 257019, 259585 },
 		recipes = {
 			{ spell = 1245246, name = "Minor Arcane Elixir", skill = 1, yellow = 10, grey = 15, item = 247754, auto = true, reagents = { 2447, 1, 3371, 1 }, stats = { "sp" } },
 			{ spell = 1245250, name = "Elixir of Minor Force", skill = 1, yellow = 10, grey = 15, item = 247755, auto = true, reagents = { 765, 1, 3371, 1 }, stats = { "weapon" } },
