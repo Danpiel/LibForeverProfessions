@@ -891,7 +891,7 @@ lib.professions = {
 		},
 	},
 	{ -- Engineering
-		id = 202, name = "Engineering", icon = 136243, trainers = { 2857, 3412, 4586, 5518, 11025, 11026, 11028, 11031, 249235, 251684 },
+		id = 202, name = "Engineering", icon = 136243, trainers = { 2857, 3412, 4586, 5518, 11017, 11025, 11026, 11028, 11031, 249235, 251684 },
 		recipes = {
 			{ spell = 3918, name = "Rough Blasting Powder", skill = 1, yellow = 20, grey = 40, item = 4357, auto = true, reagents = { 2835, 1 } },
 			{ spell = 3919, name = "Rough Dynamite", skill = 1, yellow = 30, grey = 60, item = 4358, made = 2, auto = true, reagents = { 4357, 1, 2589, 1 }, stats = { "damage" } },
