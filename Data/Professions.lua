@@ -1148,7 +1148,7 @@ lib.professions = {
 		},
 	},
 	{ -- Leatherworking
-		id = 165, name = "Leatherworking", icon = 136247, trainers = { 223, 1385, 1466, 1632, 3007, 3008, 3365, 3549, 3605, 3967, 4212, 5127, 5564, 5784, 5811, 11081, 11084, 11096, 11098, 251993, 252376 },
+		id = 165, name = "Leatherworking", icon = 136247, trainers = { 223, 1385, 1466, 1632, 3007, 3008, 3365, 3549, 3605, 3967, 4212, 5127, 5564, 5784, 5811, 11081, 11084, 11096, 11097, 11098, 251993, 252376 },
 		recipes = {
 			{ spell = 2881, name = "Light Leather", skill = 1, yellow = 20, grey = 40, item = 2318, auto = true, reagents = { 2934, 3 } },
 			{ spell = 2152, name = "Light Armor Kit", skill = 1, yellow = 30, grey = 60, item = 2304, auto = true, reagents = { 2318, 1 }, stats = { "armor", "sta" } },
