@@ -198,7 +198,7 @@ lib.professions = {
 		},
 	},
 	{ -- Blacksmithing
-		id = 164, name = "Blacksmithing", icon = 136241, trainers = { 1383, 2836, 2998, 3174, 3355, 4258, 4596, 4605, 5511, 10278, 11178, 251913, 256658, 259250, 276067 },
+		id = 164, name = "Blacksmithing", icon = 136241, trainers = { 1383, 2836, 2998, 3136, 3174, 3355, 4258, 4596, 4605, 5511, 10278, 11178, 251913, 256658, 259250, 276067 },
 		recipes = {
 			{ spell = 1245287, name = "Copper Rod", skill = 1, yellow = 10, grey = 15, item = 6217, auto = true, reagents = { 2840, 1 } },
 			{ spell = 2660, name = "Rough Sharpening Stone", skill = 1, yellow = 15, grey = 55, item = 2862, auto = true, reagents = { 2835, 1 }, stats = { "weapon" } },
@@ -1669,7 +1669,7 @@ lib.professions = {
 		},
 	},
 	{ -- Mining
-		id = 186, name = "Mining", icon = 136248, trainers = { 3001, 3175, 3357, 4254, 4598, 5513, 8128, 252388, 257022 },
+		id = 186, name = "Mining", icon = 136248, trainers = { 3001, 3137, 3175, 3357, 4254, 4598, 5513, 8128, 252388, 257022 },
 		recipes = {
 			{ spell = 2657, name = "Smelt Copper", skill = 1, yellow = 25, grey = 70, item = 2840, auto = true, reagents = { 2770, 1 } },
 			{ spell = 1230161, name = "Lodestone", skill = 20, yellow = 20, grey = 20, item = 279960, trainer = 100, reagents = { 2835, 1, 2840, 1 } },
@@ -2253,7 +2253,7 @@ lib.professions = {
 		},
 	},
 	{ -- First Aid
-		id = 129, name = "First Aid", icon = 135966, trainers = { 2327, 2329, 2798, 3181, 3373, 4211, 4591, 5759, 5939, 5943, 6094, 257007, 257018 },
+		id = 129, name = "First Aid", icon = 135966, trainers = { 2327, 2329, 2798, 3181, 3373, 4211, 4591, 5150, 5759, 5939, 5943, 6094, 257007, 257018 },
 		recipes = {
 			{ spell = 3275, name = "Linen Bandage", skill = 1, yellow = 30, grey = 60, item = 1251, auto = true, reagents = { 2589, 1 }, stats = { "hp" } },
 			{ spell = 1244431, name = "Minor Healing Potion", skill = 1, yellow = 55, grey = 95, item = 118, trainer = 100, reagents = { 3371, 1, 2678, 1, 2447, 1 }, stats = { "hp" } },
